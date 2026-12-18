@@ -1,4 +1,4 @@
-/* Esta tela reaproveita seções, chips, segmentos e barra de ações do cadastro-produto.css */
+/* Esta tela reaproveita seções, campos, chips e barra de ações do cadastro-produto.css */
 
 .detalhe {
   margin-top: 18px;
@@ -7,7 +7,7 @@
 }
 
 .app {
-  padding-bottom: 180px;
+  padding-bottom: 170px;
 }
 
 /* Foto + situação */
@@ -22,7 +22,6 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: linear-gradient(145deg, #eadfd3, #cdbba8);
   border-radius: 18px;
 }
 
@@ -36,6 +35,7 @@
   margin-bottom: 8px;
   font-size: 15px;
   font-weight: 800;
+  color: var(--marrom);
 }
 
 .linha-foto .selo-ativo {
@@ -67,13 +67,8 @@ div.campo {
   cursor: default;
 }
 
-.chip,
-.segmento {
-  cursor: default;
-}
-
 .chip {
-  border-color: #f2c96b;
+  cursor: default;
 }
 
 .chip.selecionado {
@@ -83,46 +78,223 @@ div.campo {
   box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
 }
 
-.segmento.selecionado {
-  font-weight: 700;
-  background: #fcd876;
-}
-
 .dica {
   margin-top: 8px;
   color: #6b5a45;
 }
 
-.secao .sub-titulo {
-  margin: 22px 0 10px;
+/* Cores do estado de validade (usadas na barra, na legenda e nos lotes) */
+.critico { --cor: #d23b2e; --cor-fundo: #fde7e5; --cor-texto: #b3261e; }
+.atencao { --cor: #f2a41b; --cor-fundo: #fdf0d0; --cor-texto: #8a5a00; }
+.seguro  { --cor: #2e9e5b; --cor-fundo: #e1f2de; --cor-texto: #1f6b3f; }
+
+/* Estoque */
+.estoque-resumo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.estoque-total {
+  min-width: 0;
+}
+
+.rotulo-total {
+  display: block;
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+.estoque-total .numero {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.5px;
+}
+
+.composicao {
+  display: block;
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+.barra-validade {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.faixa {
+  min-width: 6px;
+  background: var(--cor);
+}
+
+.legenda {
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  font-size: 11.5px;
+  color: #6b5a45;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ponto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+
+/* Lotes */
+.sub-lotes {
+  margin: -6px 0 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #6b5a45;
+}
+
+.lista-lotes {
+  display: grid;
+  gap: 12px;
+}
+
+.lote {
+  position: relative;
+  padding: 14px 14px 14px 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #f1e3c6;
+  border-radius: 20px;
+}
+
+.lote::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--cor);
+}
+
+.lote-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lote-topo h3 {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -.2px;
 }
 
-.btn-editar-estoque {
+.lote-status {
+  flex: none;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border-radius: 14px;
+}
+
+.lote-dados {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.lote-dados.tres {
+  grid-template-columns: .85fr 1.2fr 1fr;
+}
+
+.lote-dados.dois {
+  grid-template-columns: 1fr 1fr;
+}
+
+.lote-dados .campo {
+  min-width: 0;
+  padding: 8px 8px 9px 10px;
+  border-radius: 14px;
+}
+
+.lote-dados .rotulo {
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b5a45;
+}
+
+.lote-dados .valor {
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.preco-antigo {
+  display: block;
+  font-size: 11px;
+  color: #8d7d66;
+}
+
+.btn-lote {
+  margin-top: 10px;
+  height: 36px;
+  padding: 0 14px;
+  font: 700 13px var(--fonte);
+  color: var(--marrom);
+  background: #fff1d0;
+  border: 1px solid #f2d089;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.btn-reposicao {
   width: 100%;
-  height: 44px;
-  margin-top: 14px;
+  height: 48px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  font: 800 15px var(--fonte);
   color: var(--marrom);
-  text-decoration: none;
-  background: #fff1d0;
-  border: 1px solid #f2d089;
+  background: #fff6dc;
+  border: 2px dashed #f0a202;
   border-radius: 16px;
+  cursor: pointer;
 }
 
-.btn-editar-estoque .icone {
+.btn-reposicao .icone {
   width: 18px;
   height: 18px;
 }
 
-/* Barra de ações em duas linhas */
+.campo-aviso {
+  margin-top: 12px;
+}
+
+.btn-lote:focus-visible,
+.btn-reposicao:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* Barra de ações: Voltar e Editar na primeira linha, Apagar na segunda */
 .barra-acoes {
   flex-wrap: wrap;
   gap: 10px 12px;
@@ -150,5 +322,86 @@ div.campo {
 
 .btn-apagar:focus-visible {
   outline: 3px solid #c62828;
+  outline-offset: 3px;
+}
+
+/* Modal: editar lote */
+.modal-lote {
+  width: calc(100% - 32px);
+  max-width: 398px;
+  padding: 0;
+  margin: auto;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.modal-lote::backdrop {
+  background: rgba(61, 42, 18, .5);
+  backdrop-filter: blur(3px);
+}
+
+.modal-lote .card {
+  padding: 22px 20px 20px;
+  text-align: left;
+}
+
+.modal-lote h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.lote-sub {
+  margin: 4px 0 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #6b5a45;
+}
+
+.modal-lote .campo {
+  margin-top: 10px;
+}
+
+.lote-dica {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+.erro-lote {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.btn-link-lote {
+  margin: 12px 0 14px;
+  padding: 0;
+  font: 700 14px var(--fonte);
+  color: var(--destaque);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-secundario-lote {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  font: 700 14px var(--fonte);
+  color: var(--marrom);
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.btn-link-lote:focus-visible,
+.btn-secundario-lote:focus-visible {
+  outline: 3px solid var(--destaque);
   outline-offset: 3px;
 }
