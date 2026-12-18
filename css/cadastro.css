@@ -1,0 +1,39 @@
+.card-cadastro {
+  padding: 24px 20px 28px;
+}
+
+.card-cadastro .logo {
+  width: 58px;
+  margin-bottom: 8px;
+}
+
+.card-cadastro h1 {
+  font-size: 25px;
+}
+
+.subtitulo {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--marrom-suave);
+}
+
+form {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+}
+
+.btn-primario {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+
+.card-cadastro .pergunta {
+  margin-top: 14px;
+}
+
+.card-cadastro .link-destaque {
+  margin-top: 8px;
+}

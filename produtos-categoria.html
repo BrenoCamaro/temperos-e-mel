@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categoria · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/produtos-categoria.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+
+    <!-- Garrafa de óleo (ilustração provisória até haver fotos reais) -->
+    <symbol id="garrafa" viewBox="0 0 100 130">
+      <defs>
+        <linearGradient id="oleo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4d03a"/>
+          <stop offset="1" stop-color="#d9a80f"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="4" width="20" height="16" rx="4" fill="#c58a4a"/>
+      <path d="M42 20h16v20c0 8 22 14 22 40v32a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12V80c0-26 22-32 22-40V20z" fill="#e9eed0" fill-opacity=".75" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M24 82c0-14 8-20 18-26h16c10 6 18 12 18 26v28a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V82z" fill="url(#oleo)"/>
+      <ellipse cx="36" cy="88" rx="4" ry="12" fill="#fff" fill-opacity=".35"/>
+    </symbol>
+
+    <!-- Pacote kraft (ilustração provisória para cafés, sementes etc.) -->
+    <symbol id="pacote" viewBox="0 0 100 130">
+      <path d="M24 16h52l4 98a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6l4-98z" fill="#d6b484"/>
+      <rect x="24" y="10" width="52" height="12" rx="3" fill="#c39a63"/>
+      <path d="M30 22h4v94h-4z" fill="#fff" fill-opacity=".18"/>
+      <rect x="30" y="52" width="40" height="38" rx="5" fill="#fffaf0"/>
+      <path d="M37 66h26M40 75h20" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" id="voltar" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1 id="titulo">Óleos</h1>
+        <p id="resumo">Produtos da categoria · 4 itens</p>
+      </div>
+    </header>
+
+    <!-- Os cartões são montados pelo script a partir da lista de produtos -->
+    <ul class="grade-categoria" id="produtos"></ul>
+
+    <p class="vazio" id="vazio" role="status" hidden>Nenhum produto nesta categoria ainda.</p>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <script>
+    // A categoria vem do endereço: produtos-categoria.html?categoria=oleos
+    const nomes = {
+      oleos: 'Óleos', capsulas: 'Cápsulas', acucar: 'Açúcar', adocantes: 'Adoçantes',
+      mel: 'Mel', granel: 'Granel', temperos: 'Temperos', chas: 'Chás',
+      farinhas: 'Farinhas', graos: 'Grãos', castanhas: 'Castanhas', sementes: 'Sementes',
+      'frutas-secas': 'Frutas secas', geleias: 'Geleias', cafes: 'Cafés', ervas: 'Ervas',
+      floral: 'Floral', cosmeticos: 'Cosméticos', sabonetes: 'Sabonetes'
+    };
+
+    // Produtos de exemplo. Com back-end, troque por dados da API.
+    // figura (ilustração): garrafa | pacote
+    // cor (fundo da foto): laranja | amarelo | verde | ouro | claro
+    const produtos = [
+      // Óleos
+      { categoria: 'oleos', nome: 'Óleo de Coco Extra Virgem 500ml', estoque: 15, preco: 38.9, cor: 'amarelo', figura: 'garrafa' },
+      { categoria: 'oleos', nome: 'Óleo de Abacate Prensado a Frio', estoque: 8,  preco: 42.0, cor: 'verde',   figura: 'garrafa' },
+      { categoria: 'oleos', nome: 'Óleo de Linhaça Dourada 250ml',   estoque: 12, preco: 29.5, cor: 'ouro',    figura: 'garrafa' },
+      { categoria: 'oleos', nome: 'Óleo de Girassol Prensado 500ml', estoque: 20, preco: 24.9, cor: 'claro',   figura: 'garrafa' },
+
+      // Cafés
+      { categoria: 'cafes', nome: 'Café Arábica Gourmet 500g',       estoque: 18, preco: 34.9, cor: 'laranja', figura: 'pacote' },
+      { categoria: 'cafes', nome: 'Café Tradicional Moído 500g',     estoque: 25, preco: 22.5, cor: 'verde',   figura: 'pacote' },
+      { categoria: 'cafes', nome: 'Café Orgânico Especial 250g',     estoque: 12, preco: 28.9, cor: 'ouro',    figura: 'pacote' },
+      { categoria: 'cafes', nome: 'Café Espresso em Grãos 1kg',      estoque: 10, preco: 64.9, cor: 'claro',   figura: 'pacote' },
+
+      // Sementes
+      { categoria: 'sementes', nome: 'Semente de Chia Integral 500g',        estoque: 22, preco: 18.9, cor: 'laranja', figura: 'pacote' },
+      { categoria: 'sementes', nome: 'Semente de Abóbora descascada 250g',   estoque: 14, preco: 24.5, cor: 'verde',   figura: 'pacote' },
+      { categoria: 'sementes', nome: 'Semente de Girassol descascada 500g',  estoque: 19, preco: 15.9, cor: 'ouro',    figura: 'pacote' },
+      { categoria: 'sementes', nome: 'Gergelim Integral Mix 300g',           estoque: 30, preco: 13.2, cor: 'claro',   figura: 'pacote' }
+    ];
+
+    const moeda = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const plural = (n, s, p) => (n === 1 ? s : p);
+
+    const slug = new URLSearchParams(location.search).get('categoria') || 'oleos';
+    const nome = nomes[slug] || 'Produtos';
+    const lista = produtos.filter((p) => p.categoria === slug);
+
+    document.title = `${nome} · Temperos de Mel`;
+    document.getElementById('titulo').textContent = nome;
+    document.getElementById('resumo').textContent =
+      `Produtos da categoria · ${lista.length} ${plural(lista.length, 'item', 'itens')}`;
+    document.getElementById('vazio').hidden = lista.length > 0;
+
+    document.getElementById('produtos').innerHTML = lista.map((p) => `
+      <li>
+        <a href="detalhe-produto.html" class="cartao-categoria">
+          <div class="foto-categoria ${p.cor}">
+            <svg class="figura" aria-hidden="true"><use href="#${p.figura}"/></svg>
+          </div>
+          <h2>${p.nome}</h2>
+          <p class="estoque">Estoque: ${p.estoque} un.</p>
+          <p class="preco">${moeda(p.preco)}</p>
+        </a>
+      </li>`).join('');
+
+    // Volta para a tela de onde o usuário veio
+    document.getElementById('voltar').addEventListener('click', (e) => {
+      if (document.referrer) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+  </script>
+</body>
+</html>

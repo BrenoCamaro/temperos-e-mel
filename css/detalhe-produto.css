@@ -1,0 +1,154 @@
+/* Esta tela reaproveita seções, chips, segmentos e barra de ações do cadastro-produto.css */
+
+.detalhe {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.app {
+  padding-bottom: 180px;
+}
+
+/* Foto + situação */
+.linha-foto {
+  cursor: default;
+}
+
+.foto-produto {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #eadfd3, #cdbba8);
+  border-radius: 18px;
+}
+
+.foto-produto svg {
+  width: 100%;
+  height: 100%;
+}
+
+.linha-foto .nome-foto {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.linha-foto .selo-ativo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #24692a;
+  background: #e1f2de;
+  border-radius: 14px;
+}
+
+.selo-ativo .icone {
+  width: 14px;
+  height: 14px;
+}
+
+/* Valores em modo leitura */
+.valor {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+div.campo {
+  cursor: default;
+}
+
+.chip,
+.segmento {
+  cursor: default;
+}
+
+.chip {
+  border-color: #f2c96b;
+}
+
+.chip.selecionado {
+  background: linear-gradient(135deg, #ffd24a, #f5a800);
+  border-color: #f5a800;
+  font-weight: 700;
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
+}
+
+.segmento.selecionado {
+  font-weight: 700;
+  background: #fcd876;
+}
+
+.dica {
+  margin-top: 8px;
+  color: #6b5a45;
+}
+
+.secao .sub-titulo {
+  margin: 22px 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+
+.btn-editar-estoque {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--marrom);
+  text-decoration: none;
+  background: #fff1d0;
+  border: 1px solid #f2d089;
+  border-radius: 16px;
+}
+
+.btn-editar-estoque .icone {
+  width: 18px;
+  height: 18px;
+}
+
+/* Barra de ações em duas linhas */
+.barra-acoes {
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.btn-apagar {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 700 15px var(--fonte);
+  color: #c62828;
+  background: #fdeceb;
+  border: 1px solid #e57373;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.btn-apagar .icone {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-apagar:focus-visible {
+  outline: 3px solid #c62828;
+  outline-offset: 3px;
+}

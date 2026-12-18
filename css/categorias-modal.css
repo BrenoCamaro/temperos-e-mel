@@ -1,0 +1,130 @@
+/* Modal "Outras categorias" (principal.html): abre ao tocar em "Mais" na grade de categorias.
+   Reaproveita variáveis do base.css e o .icone do app.css */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* O "Mais" agora é um <button>: mantém o visual dos outros itens (links) da grade */
+button.categoria {
+  font-family: var(--fonte);
+  border: 0;
+  cursor: pointer;
+}
+
+.modal-categorias {
+  width: calc(100% - 48px);
+  max-width: 360px;
+  margin: auto;
+  padding: 0;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.modal-categorias::backdrop {
+  background: rgba(255, 244, 222, .5);
+  backdrop-filter: blur(6px);
+}
+
+.modal-categorias[open] .cartao-categorias {
+  animation: surgir-categorias .2s ease-out;
+}
+
+@keyframes surgir-categorias {
+  from { transform: scale(.96); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-categorias[open] .cartao-categorias { animation: none; }
+}
+
+.cartao-categorias {
+  position: relative;
+  padding: 22px 16px 18px;
+  background: #fffaf0;
+  border: 1px solid #f6e3bf;
+  border-radius: 26px;
+  box-shadow: 0 20px 45px rgba(120, 65, 0, .22);
+}
+
+.topo-categorias {
+  padding: 0 48px 0 4px;
+}
+
+.topo-categorias h2 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+
+.topo-categorias p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #5c4a33;
+}
+
+.btn-fechar-categorias {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: #fff;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(180, 120, 20, .14);
+  cursor: pointer;
+}
+
+.btn-fechar-categorias .icone {
+  width: 20px;
+  height: 20px;
+}
+
+.grade-outras {
+  margin-top: 16px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.outra-categoria {
+  height: 76px;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--marrom);
+  text-decoration: none;
+  background: #ffeec6;
+  border-radius: 16px;
+}
+
+.outra-categoria .icone {
+  width: 22px;
+  height: 22px;
+  color: #d98a00;
+}
+
+.outra-categoria:hover {
+  background: #ffe6a8;
+}
+
+.outra-categoria:focus-visible,
+.btn-fechar-categorias:focus-visible,
+button.categoria:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitações de cadastro · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/excluir-modal.css">
+  <link rel="stylesheet" href="css/solicitacoes-cadastro.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h5"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-recusar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" id="voltar" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Solicitações de cadastro</h1>
+        <p>Aprove ou recuse novos usuários</p>
+      </div>
+    </header>
+
+    <!-- Os grupos e cartões são montados pelo script a partir da lista de usuários -->
+    <div id="grupos"></div>
+  </main>
+
+  <div class="aviso-acao" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Modal: confirmar recusa ou exclusão -->
+  <dialog class="modal-excluir" id="modal-confirmar" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto">
+    <div class="card">
+      <span class="selo-excluir" aria-hidden="true"><svg class="icone"><use href="#i-lixeira" id="confirmar-icone"/></svg></span>
+      <h2 id="confirmar-titulo"></h2>
+      <p class="texto-excluir" id="confirmar-texto"></p>
+      <div class="acoes-excluir">
+        <button type="button" class="btn-cancelar-excluir" id="confirmar-nao" autofocus>Cancelar</button>
+        <button type="button" class="btn-confirmar-excluir" id="confirmar-sim"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Usuários de exemplo. Com back-end, troque por dados da API.
+    // status: pendente | ativo | inativo
+    const usuarios = [
+      { id: 1, nome: 'Mariana Costa',  cpf: '123.456.789-09', data: '17/12/2026', status: 'pendente' },
+      { id: 2, nome: 'Rafael Lima',    cpf: '987.654.321-00', data: '16/12/2026', status: 'pendente' },
+      { id: 3, nome: 'Camila Duarte',  cpf: '111.222.333-44', data: '02/12/2026', status: 'ativo' },
+      { id: 4, nome: 'Paulo Henrique', cpf: '555.666.777-88', data: '20/11/2026', status: 'inativo' }
+    ];
+
+    // Cada grupo define seus botões: [ação, rótulo, estilo]
+    const grupos = [
+      { status: 'pendente', titulo: 'Pendentes', vazio: 'Nenhuma solicitação pendente.',
+        botoes: [['autorizar', 'Autorizar', 'principal'], ['recusar', 'Recusar', 'secundario']] },
+      { status: 'ativo', titulo: 'Ativos', vazio: 'Nenhum usuário ativo.',
+        botoes: [['editar', 'Editar', 'principal'], ['desativar', 'Desativar', 'secundario']] },
+      { status: 'inativo', titulo: 'Inativos', vazio: 'Nenhum usuário inativo.',
+        botoes: [['reativar', 'Reativar', 'principal'], ['excluir', 'Excluir', 'secundario']] }
+    ];
+
+    // Ações que pedem confirmação antes de executar
+    const confirmacoes = {
+      recusar: {
+        icone: '#i-recusar', titulo: 'Recusar solicitação?', botao: 'Recusar',
+        texto: (u) => `Deseja recusar a solicitação de <strong>${u.nome}</strong>? Essa ação não pode ser desfeita.`
+      },
+      excluir: {
+        icone: '#i-lixeira', titulo: 'Excluir perfil?', botao: 'Excluir',
+        texto: (u) => `Deseja excluir o perfil de <strong>${u.nome}</strong>? Essa ação não pode ser desfeita.`
+      }
+    };
+
+    const area = document.getElementById('grupos');
+
+    function cartao(u, botoes) {
+      const [a, b] = botoes.map(([acao, rotulo, estilo]) => acao === 'editar'
+        ? `<a href="#" class="btn-acao ${estilo}" data-id="${u.id}">${rotulo}</a>`
+        : `<button type="button" class="btn-acao ${estilo}" data-acao="${acao}" data-id="${u.id}">${rotulo}</button>`);
+      return `
+        <li class="cartao-solicitacao">
+          <div class="topo-cartao cabecalho-cartao">
+            <span class="avatar-solicitacao" aria-hidden="true"><svg class="icone"><use href="#i-usuario"/></svg></span>
+            <div class="dados-solicitacao">
+              <h3>${u.nome}</h3>
+              <p class="empresa">Temperos de Mel · Produtos naturais</p>
+              <p class="meta"><svg class="icone"><use href="#i-card"/></svg>CPF: ${u.cpf}</p>
+              <p class="meta"><svg class="icone"><use href="#i-calendario"/></svg>Data: ${u.data}</p>
+            </div>
+            <button type="button" class="btn-detalhes" data-acao="detalhes" data-id="${u.id}" aria-label="Ver detalhes de ${u.nome}">
+              <svg class="icone"><use href="#i-olho"/></svg>
+            </button>
+          </div>
+          <div class="acoes-solicitacao">${a}${b}</div>
+        </li>`;
+    }
+
+    function desenhar() {
+      area.innerHTML = grupos.map((g) => {
+        const lista = usuarios.filter((u) => u.status === g.status);
+        return `
+          <section class="grupo-solicitacao" aria-labelledby="titulo-${g.status}">
+            <div class="titulo-grupo">
+              <h2 id="titulo-${g.status}">${g.titulo}</h2>
+              <span class="contagem" aria-label="${lista.length} ${g.titulo.toLowerCase()}">${lista.length}</span>
+            </div>
+            ${lista.length
+              ? `<ul class="lista-solicitacoes">${lista.map((u) => cartao(u, g.botoes)).join('')}</ul>`
+              : `<p class="vazio-grupo">${g.vazio}</p>`}
+          </section>`;
+      }).join('');
+    }
+
+    // Aviso depois de cada ação
+    const aviso = document.getElementById('aviso');
+    let temporizador;
+    function avisar(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('visivel');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => aviso.classList.remove('visivel'), 3200);
+    }
+
+    // Executa a ação no usuário (com back-end, chame a API antes de atualizar a lista)
+    function executar(acao, u) {
+      if (acao === 'autorizar') { u.status = 'ativo';   avisar(`Cadastro de ${u.nome} autorizado`); }
+      if (acao === 'desativar') { u.status = 'inativo'; avisar(`${u.nome} foi desativado`); }
+      if (acao === 'reativar')  { u.status = 'ativo';   avisar(`${u.nome} foi reativado`); }
+      if (acao === 'recusar')   { usuarios.splice(usuarios.indexOf(u), 1); avisar(`Solicitação de ${u.nome} recusada`); }
+      if (acao === 'excluir')   { usuarios.splice(usuarios.indexOf(u), 1); avisar(`Perfil de ${u.nome} excluído`); }
+      desenhar();
+    }
+
+    // Modal de confirmação
+    const modal = document.getElementById('modal-confirmar');
+    let pendente = null;
+
+    function confirmar(acao, u) {
+      const c = confirmacoes[acao];
+      pendente = { acao, u };
+      document.getElementById('confirmar-icone').setAttribute('href', c.icone);
+      document.getElementById('confirmar-titulo').textContent = c.titulo;
+      document.getElementById('confirmar-texto').innerHTML = c.texto(u);
+      document.getElementById('confirmar-sim').textContent = c.botao;
+      modal.showModal();
+    }
+
+    document.getElementById('confirmar-nao').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+    document.getElementById('confirmar-sim').addEventListener('click', () => {
+      modal.close();
+      if (pendente) executar(pendente.acao, pendente.u);
+    });
+
+    // Cliques nos botões dos cartões
+    area.addEventListener('click', (e) => {
+      const botao = e.target.closest('[data-acao]');
+      if (!botao) return;
+      const u = usuarios.find((x) => x.id === Number(botao.dataset.id));
+      if (!u) return;
+
+      const acao = botao.dataset.acao;
+      if (acao === 'detalhes') return; // ligar à tela/modal de detalhes do usuário
+      if (confirmacoes[acao]) confirmar(acao, u);
+      else executar(acao, u);
+    });
+
+    // Volta para a tela de onde o usuário veio
+    document.getElementById('voltar').addEventListener('click', (e) => {
+      if (document.referrer) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+
+    desenhar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+  --mel-claro: #fdcb45;
+  --mel-medio: #f0a202;
+  --mel-escuro: #cf7600;
+  --marrom: #3d2a12;
+  --marrom-suave: #776650;
+  --destaque: #ad5f00;
+  --creme: #fff5e1;
+  --creme-borda: #f6e3bf;
+  --raio-card: 32px;
+  --fonte: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  font-family: var(--fonte);
+  color: var(--marrom);
+  background:
+    radial-gradient(circle at 15% 5%, rgba(255, 236, 170, .85), transparent 40%),
+    radial-gradient(circle at 88% 95%, rgba(255, 222, 150, .6), transparent 35%),
+    linear-gradient(170deg, var(--mel-claro) 0%, var(--mel-medio) 50%, var(--mel-escuro) 100%);
+  background-attachment: fixed;
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 352px;
+  display: flex;
+  align-items: center;
+  padding-block: 8px 20px;
+}
+
+footer {
+  font-size: 12px;
+  text-align: center;
+}

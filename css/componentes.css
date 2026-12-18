@@ -1,0 +1,145 @@
+.card {
+  width: 100%;
+  padding: 36px 24px 40px;
+  text-align: center;
+  background: #fff;
+  border-radius: var(--raio-card);
+  box-shadow: 0 20px 45px rgba(120, 65, 0, .22);
+}
+
+.logo {
+  display: block;
+  width: 80px;
+  margin: 0 auto 18px;
+  overflow: visible;
+}
+
+.logo-hex {
+  stroke: #fff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 6px 12px rgba(240, 162, 2, .45));
+}
+
+.logo text {
+  fill: #fff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.pergunta {
+  font-size: 14px;
+  color: #5c4a33;
+}
+
+.link-destaque {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--destaque);
+  text-decoration: none;
+}
+
+.link-destaque span {
+  margin-left: 4px;
+}
+
+.link-destaque:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+.btn-primario {
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 15px var(--fonte);
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--marrom);
+  background: linear-gradient(90deg, #ffc83d, #ee9b00);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(214, 130, 0, .35);
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  filter: brightness(1.05);
+}
+
+/* Campos de formulário */
+.campo {
+  min-width: 0;
+  display: block;
+  padding: 10px 14px 11px;
+  background: var(--creme);
+  border: 1px solid var(--creme-borda);
+  border-radius: 18px;
+  cursor: text;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.campo:focus-within {
+  border-color: var(--mel-medio);
+  box-shadow: 0 0 0 3px rgba(240, 162, 2, .2);
+}
+
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rotulo svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: #d98a00;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0;
+  font: 500 15px var(--fonte);
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.campo ::placeholder {
+  color: #8d7d66;
+  opacity: 1;
+}
+
+.campo select:invalid {
+  color: #8d7d66;
+}

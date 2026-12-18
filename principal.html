@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/principal.css">
+  <link rel="stylesheet" href="css/perfil-modal.css">
+  <link rel="stylesheet" href="css/categorias-modal.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="i-capsula" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.900 9.900l4.200 4.200"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-broto" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.500-5-6-5 0 3 2.500 5 6 5z"/></symbol>
+    <symbol id="i-pote" viewBox="0 0 24 24"><path d="M8 3h8v3H8zM6.500 6h11A1.500 1.500 0 0 1 19 7.500v11a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 5 18.500v-11A1.500 1.500 0 0 1 6.500 6z"/></symbol>
+    <symbol id="i-trigo" viewBox="0 0 24 24"><path d="M12 22V8M12 8c-2.500 0-4-1.500-4-4 2.500 0 4 1.500 4 4zM12 8c2.500 0 4-1.500 4-4-2.500 0-4 1.500-4 4zM12 14c-2.500 0-4-1.500-4-4 2.500 0 4 1.500 4 4zM12 14c2.500 0 4-1.500 4-4-2.500 0-4 1.500-4 4z"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.500" fill="currentColor"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><circle cx="19" cy="12" r="1.500" fill="currentColor"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10l2-8H6.500"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6l8-3zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo">
+      <div class="marca">
+        <svg class="logo" viewBox="0 0 80 82" role="img" aria-label="Logo TM">
+          <defs>
+            <linearGradient id="mel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5a800"/>
+              <stop offset="1" stop-color="#d57a00"/>
+            </linearGradient>
+          </defs>
+          <polygon class="logo-hex" points="36,6 69,24 69,62 36,80 3,62 3,24" fill="url(#mel)"/>
+          <polygon points="68,1 77,6 77,16 68,21 59,16 59,6" fill="#ffe08a"/>
+          <text x="36" y="53" text-anchor="middle">TM</text>
+        </svg>
+        <div>
+          <strong>Temperos de Mel</strong>
+          <span>produtos naturais</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-icone" aria-label="Carrinho" onclick="window.location.href='carrinho.html'">
+        <svg class="icone"><use href="#i-carrinho"/></svg>
+      </button>
+      <button type="button" class="btn-icone" aria-label="Notificações, 2 novas" onclick="window.location.href='notificacoes.html'">
+        <svg class="icone"><use href="#i-sino"/></svg>
+        <span class="contador">2</span>
+      </button>
+      <button type="button" class="btn-icone perfil" data-abrir-perfil aria-label="Perfil" aria-haspopup="dialog">
+        <svg class="icone"><use href="#i-usuario"/></svg>
+      </button>
+    </header>
+
+    <section class="categorias">
+      <h2>Categorias</h2>
+      <div class="grade-categorias">
+        <a href="produtos-categoria.html?categoria=oleos" class="categoria"><svg class="icone"><use href="#i-drop"/></svg>Óleos</a>
+        <a href="produtos-categoria.html?categoria=capsulas" class="categoria"><svg class="icone"><use href="#i-capsula"/></svg>Cápsulas</a>
+        <a href="produtos-categoria.html?categoria=acucar" class="categoria"><svg class="icone"><use href="#i-cubo"/></svg>Açúcar</a>
+        <a href="produtos-categoria.html?categoria=adocantes" class="categoria"><svg class="icone"><use href="#i-broto"/></svg>Adoçantes</a>
+        <a href="produtos-categoria.html?categoria=mel" class="categoria"><svg class="icone"><use href="#i-pote"/></svg>Mel</a>
+        <a href="produtos-categoria.html?categoria=granel" class="categoria"><svg class="icone"><use href="#i-trigo"/></svg>Granel</a>
+        <button type="button" class="categoria" data-abrir-categorias aria-haspopup="dialog"><svg class="icone"><use href="#i-mais"/></svg>Mais</button>
+      </div>
+    </section>
+
+    <section class="produtos">
+      <div class="titulo-linha">
+        <h2>Todos os produtos</h2>
+        <span class="selo-total">128 produtos</span>
+      </div>
+
+      <div class="busca-linha">
+        <label class="busca">
+          <svg class="icone"><use href="#i-busca"/></svg>
+          <input type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+        </label>
+        <button type="button" class="btn-filtro" id="abrir-filtro" aria-label="Filtrar">
+          <svg class="icone"><use href="#i-filtro"/></svg>
+        </button>
+      </div>
+
+      <ul class="lista-produtos">
+        <li>
+          <a href="detalhe-produto.html" class="produto">
+          <span class="miniatura verde"></span>
+          <div class="produto-info">
+            <strong>Chá Verde</strong>
+            <span>Lote 0425 · 12 un.</span>
+          </div>
+          <span class="status status-ok">Em estoque</span>
+        </a>
+        </li>
+        <li>
+          <a href="detalhe-produto.html" class="produto">
+          <span class="miniatura amarelo"></span>
+          <div class="produto-info">
+            <strong>Mel de Eucalipto</strong>
+            <span>Lote 0312 · 8 un.</span>
+          </div>
+          <span class="status status-baixo">Estoque baixo</span>
+        </a>
+        </li>
+        <li>
+          <a href="detalhe-produto.html" class="produto">
+          <span class="miniatura bege"></span>
+          <div class="produto-info">
+            <strong>Granola Vegana</strong>
+            <span>Lote 0510 · 15 un.</span>
+          </div>
+          <span class="status status-ok">Em estoque</span>
+        </a>
+        </li>
+        <li>
+          <a href="detalhe-produto.html" class="produto">
+          <span class="miniatura rosa"></span>
+          <div class="produto-info">
+            <strong>Açúcar Mascavo</strong>
+            <span>Lote 0601 · 0 un.</span>
+          </div>
+          <span class="status status-zero">Sem estoque</span>
+        </a>
+        </li>
+      </ul>
+
+      <a href="produtos.html" class="btn-primario btn-ver-mais">
+        Ver mais produtos
+        <svg class="icone"><use href="#i-seta"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item ativo" aria-current="page">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <!-- Modal: perfil do usuário -->
+  <dialog class="modal-perfil" id="modal-perfil" aria-labelledby="perfil-nome">
+    <div class="cartao-perfil">
+      <button type="button" class="btn-fechar-perfil" data-fechar-perfil aria-label="Fechar">
+        <svg class="icone"><use href="#i-fechar"/></svg>
+      </button>
+
+      <span class="avatar-perfil" aria-hidden="true"><svg class="icone"><use href="#i-usuario"/></svg></span>
+      <h2 class="nome-perfil" id="perfil-nome">Kênia</h2>
+      <p class="empresa-perfil">Temperos de Mel</p>
+
+      <hr class="divisor-perfil">
+
+      <nav class="acoes-perfil" aria-label="Opções do perfil">
+        <a href="meu-perfil.html" class="acao-perfil"><svg class="icone"><use href="#i-usuario"/></svg>Meu perfil</a>
+        <a href="solicitacoes-cadastro.html" class="acao-perfil"><svg class="icone"><use href="#i-escudo"/></svg>Autorizar perfis</a>
+        <a href="login.html" class="acao-perfil sair"><svg class="icone"><use href="#i-sair"/></svg>Sair</a>
+      </nav>
+    </div>
+  </dialog>
+
+    <!-- Ícones do modal de categorias -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cha" viewBox="0 0 24 24"><path d="M5 11h12v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-3zM17 12h1.5a2.5 2.5 0 0 1 0 5H16M9 4c-1 1 1 2 0 3M13 4c-1 1 1 2 0 3"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-castanha" viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 8 0 5-3 10-7 10s-7-5-7-10c0-5 3-8 7-8zM12 3v18"/></symbol>
+    <symbol id="i-semente" viewBox="0 0 24 24"><path d="M12 3c4 4 5 8 0 18-5-10-4-14 0-18zM12 9v12"/></symbol>
+    <symbol id="i-fruta-seca" viewBox="0 0 24 24"><path d="M12 8c-4-2-8 1-7 6 1 4 4 7 7 5 3 2 6-1 7-5 1-5-3-8-7-6zM12 8c0-2 1-4 3-5"/></symbol>
+    <symbol id="i-geleia" viewBox="0 0 24 24"><path d="M7 3h10v3H7zM6 6h12v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6zM6 11h12"/></symbol>
+    <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4zM17 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+    <symbol id="i-erva" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l9-9"/></symbol>
+    <symbol id="i-floral" viewBox="0 0 24 24"><path d="M12 3c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9z"/></symbol>
+    <symbol id="i-sabonete" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="3"/><path d="M8 11V8h4v3M15 6h.01M17.5 4h.01"/></symbol>
+  </svg>
+
+  <!-- Modal: outras categorias -->
+  <dialog class="modal-categorias" id="modal-categorias" aria-labelledby="categorias-titulo">
+    <div class="cartao-categorias">
+      <button type="button" class="btn-fechar-categorias" data-fechar-categorias aria-label="Fechar">
+        <svg class="icone"><use href="#i-fechar"/></svg>
+      </button>
+
+      <header class="topo-categorias">
+        <h2 id="categorias-titulo">Outras categorias</h2>
+        <p>Escolha uma categoria para ver os produtos</p>
+      </header>
+
+      <ul class="grade-outras">
+        <li><a href="produtos-categoria.html?categoria=chas" class="outra-categoria"><svg class="icone"><use href="#i-cha"/></svg>Chás</a></li>
+        <li><a href="produtos-categoria.html?categoria=farinhas" class="outra-categoria"><svg class="icone"><use href="#i-sacola"/></svg>Farinhas</a></li>
+        <li><a href="produtos-categoria.html?categoria=graos" class="outra-categoria"><svg class="icone"><use href="#i-trigo"/></svg>Grãos</a></li>
+        <li><a href="produtos-categoria.html?categoria=castanhas" class="outra-categoria"><svg class="icone"><use href="#i-castanha"/></svg>Castanhas</a></li>
+        <li><a href="produtos-categoria.html?categoria=sementes" class="outra-categoria"><svg class="icone"><use href="#i-semente"/></svg>Sementes</a></li>
+        <li><a href="produtos-categoria.html?categoria=frutas-secas" class="outra-categoria"><svg class="icone"><use href="#i-fruta-seca"/></svg>Frutas secas</a></li>
+        <li><a href="produtos-categoria.html?categoria=geleias" class="outra-categoria"><svg class="icone"><use href="#i-geleia"/></svg>Geleias</a></li>
+        <li><a href="produtos-categoria.html?categoria=cafes" class="outra-categoria"><svg class="icone"><use href="#i-cafe"/></svg>Cafés</a></li>
+        <li><a href="produtos-categoria.html?categoria=ervas" class="outra-categoria"><svg class="icone"><use href="#i-erva"/></svg>Ervas</a></li>
+        <li><a href="produtos-categoria.html?categoria=floral" class="outra-categoria"><svg class="icone"><use href="#i-floral"/></svg>Floral</a></li>
+        <li><a href="produtos-categoria.html?categoria=cosmeticos" class="outra-categoria"><svg class="icone"><use href="#i-drop"/></svg>Cosméticos</a></li>
+        <li><a href="produtos-categoria.html?categoria=sabonetes" class="outra-categoria"><svg class="icone"><use href="#i-sabonete"/></svg>Sabonetes</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Modal: filtrar produtos -->
+  <dialog class="filtro" id="modal-filtro" aria-labelledby="filtro-titulo">
+    <form class="folha" method="dialog">
+      <span class="alca" aria-hidden="true"></span>
+
+      <header class="folha-topo">
+        <h2 id="filtro-titulo"><svg class="icone"><use href="#i-filtro"/></svg>Filtrar produtos</h2>
+        <button type="button" class="btn-fechar" data-fechar aria-label="Fechar">
+          <svg class="icone"><use href="#i-fechar"/></svg>
+        </button>
+      </header>
+
+      <label class="grupo">
+        <span class="grupo-titulo">Categoria</span>
+        <span class="seletor">
+          <select name="categoria">
+            <option selected>Todas as categorias</option>
+            <option>Óleos</option>
+            <option>Cápsulas</option>
+            <option>Açúcar</option>
+            <option>Adoçantes</option>
+            <option>Mel</option>
+            <option>Granel</option>
+            <option>Temperos</option>
+          </select>
+          <svg class="icone"><use href="#i-chevron"/></svg>
+        </span>
+      </label>
+
+      <fieldset class="grupo">
+        <legend class="grupo-titulo">Situação do estoque</legend>
+        <div class="opcoes">
+          <label class="opcao">
+            <input type="radio" name="estoque" value="todos" checked>
+            <svg class="icone"><use href="#i-check"/></svg>Todos
+          </label>
+          <label class="opcao">
+            <input type="radio" name="estoque" value="em-estoque">
+            <i class="ponto verde"></i>Em estoque
+          </label>
+          <label class="opcao">
+            <input type="radio" name="estoque" value="estoque-baixo">
+            <i class="ponto amarelo"></i>Estoque baixo
+          </label>
+          <label class="opcao">
+            <input type="radio" name="estoque" value="sem-estoque">
+            <i class="ponto vermelho"></i>Sem estoque
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="grupo">
+        <span class="grupo-titulo">Validade</span>
+        <span class="seletor">
+          <select name="validade">
+            <option selected>Todas as datas</option>
+            <option>Vencidos</option>
+            <option>Vencendo em 7 dias</option>
+            <option>Vencendo em 30 dias</option>
+            <option>Vencendo em 90 dias</option>
+          </select>
+          <svg class="icone"><use href="#i-chevron"/></svg>
+        </span>
+      </label>
+
+      <div class="folha-acoes">
+        <button type="reset" class="btn-limpar">Limpar filtros</button>
+        <button type="submit" class="btn-primario btn-aplicar">Aplicar filtros</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/perfil-modal.js"></script>
+  <script src="js/categorias-modal.js"></script>
+  <script>
+    const modal = document.getElementById('modal-filtro');
+
+    document.getElementById('abrir-filtro').addEventListener('click', () => modal.showModal());
+
+    modal.querySelector('[data-fechar]').addEventListener('click', () => modal.close());
+
+    // Clicar fora da folha (no fundo desfocado) fecha o modal
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>

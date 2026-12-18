@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notificações · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/notificacoes.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-usuario-mais" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500 1.500 0 2.800.3 3.900.9M18 14v6M15 17h6"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-calendario-x" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M10 13.500l4 4M14 13.500l-4 4"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" id="voltar" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Notificações</h1>
+        <p id="resumo-topo">3 não lidas</p>
+      </div>
+    </header>
+
+    <div class="filtro-notificacoes" role="group" aria-label="Filtrar notificações">
+      <button type="button" class="chip-notificacao" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip-notificacao" data-filtro="acesso" aria-pressed="false">Acessos</button>
+      <button type="button" class="chip-notificacao" data-filtro="estoque" aria-pressed="false">Estoque</button>
+      <button type="button" class="chip-notificacao" data-filtro="validade" aria-pressed="false">Validade</button>
+    </div>
+
+    <!-- Os grupos e cartões são montados pelo script a partir da lista de notificações -->
+    <div id="grupos"></div>
+
+    <p class="vazio" id="vazio" role="status" hidden>Nenhuma notificação por aqui.</p>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <div class="aviso-notificacao" id="aviso" role="status" aria-live="polite"></div>
+
+  <script>
+    // Notificações de exemplo. Com back-end, troque por dados da API.
+    // grupo: hoje | ontem   ·   tipo: acesso | estoque | validade
+    // tom (cor do ícone): mel | vermelho | terra
+    // pendente: true = pedido de acesso ainda sem resposta (mostra Recusar / Autorizar)
+    const notificacoes = [
+      { id: 1, grupo: 'hoje',  tipo: 'acesso',   icone: 'i-usuario-mais', tom: 'mel',
+        titulo: 'Solicitação de acesso', texto: 'Marcos Silva pediu autorização para entrar no sistema.',
+        tempo: 'há 10 min', lida: false, pendente: true, pessoa: 'Marcos Silva' },
+      { id: 2, grupo: 'hoje',  tipo: 'estoque',  icone: 'i-cubo', tom: 'vermelho',
+        titulo: 'Estoque esgotado', texto: 'Chá Verde (Lote 0425) está sem unidades em estoque.',
+        tempo: 'há 1 h', lida: false },
+      { id: 3, grupo: 'hoje',  tipo: 'estoque',  icone: 'i-alerta', tom: 'mel',
+        titulo: 'Estoque acabando', texto: 'Óleo de Coco (Lote 0288) tem apenas 3 un. restantes.',
+        tempo: 'há 2 h', lida: false },
+      { id: 4, grupo: 'ontem', tipo: 'validade', icone: 'i-calendario-x', tom: 'terra',
+        titulo: 'Produto vencido', texto: 'Granola Vegana (Lote 0510) venceu em 10/12.',
+        tempo: 'ontem, 16:40', lida: true },
+      { id: 5, grupo: 'ontem', tipo: 'validade', icone: 'i-relogio', tom: 'mel',
+        titulo: 'Vence em 8 dias', texto: 'Mel de Eucalipto (Lote 0312) vence em 19/12.',
+        tempo: 'ontem, 09:15', lida: true }
+    ];
+
+    const grupos = [
+      { id: 'hoje',  titulo: 'Hoje' },
+      { id: 'ontem', titulo: 'Ontem' }
+    ];
+
+    const plural = (n, s, p) => (n === 1 ? s : p);
+
+    const area = document.getElementById('grupos');
+    const vazio = document.getElementById('vazio');
+    const chips = document.querySelectorAll('.chip-notificacao');
+    let filtroAtivo = 'todas';
+
+    function cartao(n) {
+      const botoes = n.pendente ? `
+        <div class="acoes-notificacao">
+          <button type="button" class="btn-recusar" data-acao="recusar" data-id="${n.id}">Recusar</button>
+          <button type="button" class="btn-autorizar" data-acao="autorizar" data-id="${n.id}">Autorizar</button>
+        </div>` : '';
+
+      return `
+        <li class="notificacao ${n.lida ? '' : 'nao-lida'}" data-id="${n.id}">
+          <span class="icone-notificacao ${n.tom}" aria-hidden="true">
+            <svg class="icone"><use href="#${n.icone}"/></svg>
+          </span>
+          <div class="corpo-notificacao">
+            <strong>${n.titulo}</strong>
+            <p>${n.texto}</p>
+            <span class="tempo">${n.tempo}</span>
+            ${botoes}
+          </div>
+          ${n.lida ? '' : '<span class="ponto-nova" role="img" aria-label="Não lida"></span>'}
+        </li>`;
+    }
+
+    function desenhar() {
+      const naoLidas = notificacoes.filter((n) => !n.lida).length;
+      document.getElementById('resumo-topo').textContent =
+        naoLidas ? `${naoLidas} ${plural(naoLidas, 'não lida', 'não lidas')}` : 'Tudo em dia';
+
+      let total = 0;
+      let primeiro = true;
+
+      area.innerHTML = grupos.map((g) => {
+        const lista = notificacoes.filter((n) =>
+          n.grupo === g.id && (filtroAtivo === 'todas' || n.tipo === filtroAtivo));
+        if (!lista.length) return '';
+        total += lista.length;
+
+        // "Marcar todas como lidas" fica só na primeira linha de título
+        const marcar = primeiro && naoLidas
+          ? '<button type="button" class="btn-marcar-lidas" id="marcar-lidas">Marcar todas como lidas</button>'
+          : '';
+        primeiro = false;
+
+        return `
+          <section class="grupo-notificacao" aria-labelledby="titulo-${g.id}">
+            <div class="titulo-notificacao">
+              <h2 id="titulo-${g.id}">${g.titulo}</h2>
+              ${marcar}
+            </div>
+            <ul class="lista-notificacoes">${lista.map(cartao).join('')}</ul>
+          </section>`;
+      }).join('');
+
+      vazio.hidden = total > 0;
+    }
+
+    // Aviso depois de cada ação
+    const aviso = document.getElementById('aviso');
+    let temporizador;
+    function avisar(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('visivel');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => aviso.classList.remove('visivel'), 3200);
+    }
+
+    // Filtros
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        filtroAtivo = chip.dataset.filtro;
+        chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+        desenhar();
+      });
+    });
+
+    // Cliques nas notificações
+    area.addEventListener('click', (e) => {
+      if (e.target.closest('#marcar-lidas')) {
+        notificacoes.forEach((n) => { n.lida = true; });
+        desenhar();
+        return;
+      }
+
+      const botao = e.target.closest('[data-acao]');
+      if (botao) {
+        // Com back-end, chame a API antes de atualizar a lista
+        const n = notificacoes.find((x) => x.id === Number(botao.dataset.id));
+        if (!n) return;
+        notificacoes.splice(notificacoes.indexOf(n), 1);
+        avisar(botao.dataset.acao === 'autorizar'
+          ? `Acesso de ${n.pessoa} autorizado`
+          : `Solicitação de ${n.pessoa} recusada`);
+        desenhar();
+        return;
+      }
+
+      // Tocar em uma notificação não lida marca como lida
+      const cartaoClicado = e.target.closest('.notificacao.nao-lida');
+      if (cartaoClicado) {
+        const n = notificacoes.find((x) => x.id === Number(cartaoClicado.dataset.id));
+        if (n && !n.pendente) {
+          n.lida = true;
+          desenhar();
+        }
+      }
+    });
+
+    // Volta para a tela de onde o usuário veio
+    document.getElementById('voltar').addEventListener('click', (e) => {
+      if (document.referrer) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+
+    desenhar();
+  </script>
+</body>
+</html>

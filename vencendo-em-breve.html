@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vencendo em breve · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/vencendo-em-breve.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Vencendo em breve</h1>
+        <p id="total"></p>
+      </div>
+    </header>
+
+    <div class="pesquisa">
+      <label class="busca">
+        <input type="search" id="busca" placeholder="Pesquisar produtos vencendo…" aria-label="Pesquisar produtos vencendo">
+      </label>
+    </div>
+
+    <div class="filtro-prazo" role="group" aria-label="Filtrar por prazo">
+      <button type="button" class="chip-prazo" data-grupo="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip-prazo" data-grupo="vencidos" aria-pressed="false">Vencidos</button>
+      <button type="button" class="chip-prazo" data-grupo="ate30" aria-pressed="false">Até 30 dias</button>
+      <button type="button" class="chip-prazo" data-grupo="de1a3" aria-pressed="false">1 a 3 meses</button>
+      <button type="button" class="chip-prazo" data-grupo="mais3" aria-pressed="false">Mais de 3 meses</button>
+    </div>
+
+    <!-- Os grupos e cartões são montados pelo script a partir da lista de produtos -->
+    <div id="grupos"></div>
+
+    <p class="vazio" id="vazio" role="status" hidden>Nenhum produto encontrado.</p>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item ativo" aria-current="page">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <script>
+    // Produtos de exemplo. "dias" = dias até vencer (negativo = já venceu).
+    // Com back-end, troque por validade (data) e calcule "dias" a partir de hoje.
+    const produtos = [
+      { nome: 'Mel Silvestre',    lote: '0276', un: 4,  dias: -3,  cor: 'amarelo' },
+      { nome: 'Castanha de Caju', lote: '0290', un: 3,  dias: -10, cor: 'bege' },
+      { nome: 'Chá Verde',        lote: '0425', un: 12, dias: 5,   cor: 'verde' },
+      { nome: 'Mel de Eucalipto', lote: '0312', un: 8,  dias: 12,  cor: 'claro' },
+      { nome: 'Granola Vegana',   lote: '0510', un: 15, dias: 20,  cor: 'bege' },
+      { nome: 'Própolis Verde',   lote: '0533', un: 6,  dias: 28,  cor: 'musgo' },
+      { nome: 'Óleo de Gergelim', lote: '0548', un: 10, dias: 45,  cor: 'palido' },
+      { nome: 'Cúrcuma em Pó',    lote: '0561', un: 20, dias: 62,  cor: 'ouro' },
+      { nome: 'Açúcar de Coco',   lote: '0574', un: 9,  dias: 90,  cor: 'tan' },
+      { nome: 'Adoçante Stévia',  lote: '0590', un: 14, dias: 180, cor: 'suave' }
+    ];
+
+    const grupos = [
+      { id: 'vencidos', titulo: 'Vencidos',          vale: (d) => d < 0 },
+      { id: 'ate30',    titulo: 'Em até 30 dias',    vale: (d) => d >= 0 && d <= 30 },
+      { id: 'de1a3',    titulo: 'Entre 1 e 3 meses', vale: (d) => d > 30 && d <= 90 },
+      { id: 'mais3',    titulo: 'Mais de 3 meses',   vale: (d) => d > 90 }
+    ];
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const plural = (n, s, p) => (n === 1 ? s : p);
+    const normalizar = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    function dataValidade(dias) {
+      const d = new Date(hoje);
+      d.setDate(d.getDate() + dias);
+      return d.toLocaleDateString('pt-BR');
+    }
+
+    // Texto e cor do selo de prazo
+    function selo(dias) {
+      if (dias < 0) {
+        const n = -dias;
+        return { classe: 'prazo-vencido', texto: `Vencido há ${n} ${plural(n, 'dia', 'dias')}` };
+      }
+      if (dias <= 30) {
+        return {
+          classe: dias <= 7 ? 'prazo-urgente' : 'prazo-atencao',
+          texto: dias === 0 ? 'Vence hoje' : `${dias} ${plural(dias, 'dia', 'dias')}`
+        };
+      }
+      const meses = dias / 30;
+      let texto;
+      if (meses < 1.25) texto = '1 mês';
+      else if (meses < 1.75) texto = '1 mês e meio';
+      else texto = `${Math.round(meses)} meses`;
+      return { classe: 'prazo-tranquilo', texto };
+    }
+
+    function cartao(p) {
+      const s = selo(p.dias);
+      return `
+        <li>
+          <a href="detalhe-produto.html" class="item-validade">
+            <span class="foto-validade ${p.cor}" aria-hidden="true"></span>
+            <span class="info-validade">
+              <strong>${p.nome}</strong>
+              <span>Lote ${p.lote} · ${p.un} un.</span>
+              <span class="data-validade">Validade ${dataValidade(p.dias)}</span>
+            </span>
+            <span class="prazo ${s.classe}">${s.texto}</span>
+          </a>
+        </li>`;
+    }
+
+    const areaGrupos = document.getElementById('grupos');
+    const vazio = document.getElementById('vazio');
+    const campoBusca = document.getElementById('busca');
+    const chips = document.querySelectorAll('.chip-prazo');
+    let grupoAtivo = 'todos';
+
+    function desenhar() {
+      const termo = normalizar(campoBusca.value.trim());
+      let total = 0;
+
+      areaGrupos.innerHTML = grupos
+        .filter((g) => grupoAtivo === 'todos' || grupoAtivo === g.id)
+        .map((g) => {
+          const lista = produtos
+            .filter((p) => g.vale(p.dias) && normalizar(p.nome).includes(termo))
+            // Vencidos: o que venceu há menos tempo primeiro; os demais: o que vence antes primeiro
+            .sort((a, b) => (g.id === 'vencidos' ? b.dias - a.dias : a.dias - b.dias));
+          if (!lista.length) return '';
+          total += lista.length;
+          return `
+            <section class="grupo-validade ${g.id}" aria-labelledby="titulo-${g.id}">
+              <h2 id="titulo-${g.id}">${g.titulo}</h2>
+              <ul class="itens-validade">${lista.map(cartao).join('')}</ul>
+            </section>`;
+        })
+        .join('');
+
+      vazio.hidden = total > 0;
+    }
+
+    // Resumo do topo (não muda com a busca nem com os chips)
+    const vencidos = produtos.filter((p) => p.dias < 0).length;
+    document.getElementById('total').textContent =
+      `${produtos.length} ${plural(produtos.length, 'produto', 'produtos')}` +
+      (vencidos ? ` · ${vencidos} ${plural(vencidos, 'já vencido', 'já vencidos')}` : '');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        grupoAtivo = chip.dataset.grupo;
+        chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+        desenhar();
+      });
+    });
+
+    campoBusca.addEventListener('input', desenhar);
+    desenhar();
+  </script>
+</body>
+</html>

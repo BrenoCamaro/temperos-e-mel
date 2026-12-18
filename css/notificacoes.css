@@ -1,0 +1,253 @@
+/* Tela "Notificações": usa base, componentes e app.css (menu, .btn-icone, .icone) */
+
+.tela-app {
+  background: linear-gradient(#ffe39a 0, #fff1d2 300px, #fff4de 600px);
+  background-attachment: scroll;
+}
+
+.topo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-pagina .btn-icone {
+  flex: none;
+  color: var(--mel-escuro);
+  background: #fff;
+  text-decoration: none;
+}
+
+.topo-pagina h1 {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -.3px;
+}
+
+.topo-pagina p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+/* Filtros */
+.filtro-notificacoes {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.chip-notificacao {
+  height: 40px;
+  padding: 0 4px;
+  font: 700 14px var(--fonte);
+  color: var(--marrom);
+  background: #fff;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(180, 120, 20, .1);
+  cursor: pointer;
+}
+
+.chip-notificacao[aria-pressed="true"] {
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd24a, #f5a800);
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
+}
+
+.chip-notificacao:focus-visible,
+.btn-marcar-lidas:focus-visible,
+.btn-recusar:focus-visible,
+.btn-autorizar:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Grupos */
+.grupo-notificacao {
+  margin-top: 20px;
+}
+
+.titulo-notificacao {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titulo-notificacao h2 {
+  font-size: 18px;
+  letter-spacing: -.2px;
+}
+
+.btn-marcar-lidas {
+  padding: 4px 0;
+  font: 800 13px var(--fonte);
+  color: #c26a00;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn-marcar-lidas:hover {
+  text-decoration: underline;
+}
+
+.lista-notificacoes {
+  margin-top: 12px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+/* Cartão */
+.notificacao {
+  position: relative;
+  padding: 14px 16px 14px 14px;
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: 0 6px 16px rgba(180, 120, 20, .09);
+}
+
+.notificacao.nao-lida {
+  background: #fff1cd;
+  border-color: #f6dfa8;
+  cursor: pointer;
+}
+
+.ponto-nova {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 9px;
+  height: 9px;
+  background: #f59a00;
+  border-radius: 50%;
+}
+
+.icone-notificacao {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.icone-notificacao .icone {
+  width: 24px;
+  height: 24px;
+}
+
+.icone-notificacao.mel      { color: #c9820a; background: #fde6b0; }
+.icone-notificacao.vermelho { color: #c62828; background: #f9d0cb; }
+.icone-notificacao.terra    { color: #7a5c42; background: #eadfd3; }
+
+.corpo-notificacao {
+  flex: 1;
+  min-width: 0;
+  padding-right: 14px;
+}
+
+.corpo-notificacao strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.corpo-notificacao p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.corpo-notificacao .tempo {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8d7d66;
+}
+
+/* Ações do pedido de acesso */
+.acoes-notificacao {
+  margin-top: 12px;
+  margin-right: -14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.acoes-notificacao button {
+  height: 42px;
+  font: 800 15px var(--fonte);
+  border-radius: 21px;
+  cursor: pointer;
+}
+
+.btn-recusar {
+  color: #c62828;
+  background: #fff;
+  border: 1.5px solid #e88a98;
+}
+
+.btn-recusar:hover {
+  background: #fff5f5;
+}
+
+.btn-autorizar {
+  color: var(--marrom);
+  background: linear-gradient(135deg, #ffc83d, #ee9b00);
+  border: 0;
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
+}
+
+.btn-autorizar:hover {
+  filter: brightness(1.05);
+}
+
+/* Lista vazia */
+.vazio {
+  margin-top: 32px;
+  font-size: 15px;
+  text-align: center;
+  color: #5c4a33;
+}
+
+.vazio[hidden] {
+  display: none;
+}
+
+/* Aviso depois de cada ação: fica acima do menu inferior */
+.aviso-notificacao {
+  position: fixed;
+  left: 50%;
+  bottom: 112px;
+  z-index: 10;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--marrom);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(61, 42, 18, .3);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.aviso-notificacao.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-notificacao { transition: none; }
+}

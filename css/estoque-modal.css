@@ -1,0 +1,525 @@
+/* Modal "Adicionar ao estoque" (detalhe-produto.html).
+   Reaproveita .segmentos/.segmento do cadastro-produto.css e .btn-primario do componentes.css */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+button.btn-editar-estoque {
+  font: 600 15px var(--fonte);
+  cursor: pointer;
+}
+
+/* Dialog como folha que sobe da base */
+.modal-estoque {
+  width: 100%;
+  max-width: 430px;
+  margin: auto auto 0;
+  padding: 0;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.modal-estoque::backdrop {
+  background: rgba(255, 244, 222, .55);
+  backdrop-filter: blur(6px);
+}
+
+.modal-estoque[open] .folha-estoque {
+  animation: subir-estoque .25s ease-out;
+}
+
+@keyframes subir-estoque {
+  from { transform: translateY(40px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-estoque[open] .folha-estoque { animation: none; }
+}
+
+/* O cadastro-produto.css estiliza todo <form> como grid: aqui volta ao normal */
+.folha-estoque {
+  display: block;
+  margin-top: 0;
+  max-height: calc(100dvh - 16px);
+  padding: 22px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fffdf8;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 30px rgba(150, 90, 0, .18);
+}
+
+/* Cabeçalho */
+.estoque-topo {
+  text-align: center;
+}
+
+.selo-estoque {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  color: var(--destaque);
+  background: #ffefae;
+  border-radius: 50%;
+}
+
+.selo-estoque .icone {
+  width: 30px;
+  height: 30px;
+}
+
+.estoque-topo h2 {
+  font-size: 26px;
+  letter-spacing: -.4px;
+}
+
+.estoque-produto {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.estoque-atual {
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a5200;
+  background: #ffeeb8;
+  border: 1px solid #f6dc92;
+  border-radius: 14px;
+}
+
+.estoque-atual.zerado {
+  color: #b3261e;
+  background: #fde0dc;
+  border-color: #f5b9b2;
+}
+
+.estoque-rotulo {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Segmentos: dentro do modal são clicáveis e o ativo é laranja */
+.folha-estoque .segmento {
+  cursor: pointer;
+}
+
+.folha-estoque .segmento:has(input:checked) {
+  background: linear-gradient(135deg, #ffc652, #f5a800);
+  box-shadow: 0 3px 8px rgba(214, 130, 0, .28);
+}
+
+/* Blocos de configuração (unidades por caixa / peso) */
+.bloco-estoque {
+  margin-top: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--creme);
+  border: 1px solid var(--creme-borda);
+  border-radius: 16px;
+}
+
+.bloco-estoque[hidden] {
+  display: none;
+}
+
+.bloco-rotulo {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #5a3d12;
+}
+
+.bloco-rotulo .icone {
+  width: 18px;
+  height: 18px;
+  color: #d98a00;
+}
+
+.bloco-controle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bloco-controle input {
+  width: 4.2ch;
+  padding: 0;
+  font: 700 15px var(--fonte);
+  text-align: center;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.bloco-controle input:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--destaque);
+}
+
+.bloco-controle .sufixo {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.seletor-medida {
+  position: relative;
+  margin-left: 4px;
+}
+
+.seletor-medida select {
+  height: 30px;
+  padding: 0 24px 0 10px;
+  font: 700 14px var(--fonte);
+  color: var(--marrom);
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  border-radius: 10px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.seletor-medida select:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.seletor-medida .icone {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Botões − e + */
+.passo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  cursor: pointer;
+}
+
+.passo:hover:not(:disabled) {
+  background: #fffaf0;
+}
+
+.passo:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.passo-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+
+.passo-mini .icone {
+  width: 16px;
+  height: 16px;
+}
+
+.passo-grande {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.passo-grande .icone {
+  width: 24px;
+  height: 24px;
+}
+
+.passo:focus-visible,
+.atalho:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Quantidade recebida */
+.bloco-qtd {
+  margin-top: 12px;
+  padding: 14px 16px 16px;
+  background: var(--creme);
+  border: 1px solid var(--creme-borda);
+  border-radius: 20px;
+}
+
+.bloco-qtd-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #5a3d12;
+}
+
+.bloco-qtd-titulo .icone {
+  width: 16px;
+  height: 16px;
+}
+
+.qtd-controle {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qtd-valor {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  cursor: text;
+}
+
+.qtd-valor input {
+  width: 4.2ch;
+  padding: 0;
+  font: 800 44px/1.1 var(--fonte);
+  text-align: center;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.qtd-valor:focus-within input {
+  border-radius: 8px;
+  outline: 3px solid rgba(240, 162, 2, .45);
+}
+
+.qtd-valor span {
+  min-width: 3ch;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5c4a33;
+}
+
+/* Atalhos +1 +2 +5 +10 */
+.atalhos {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.atalho {
+  height: 34px;
+  padding: 0 16px;
+  font: 700 13px var(--fonte);
+  color: var(--marrom);
+  background: var(--creme);
+  border: 1px solid #f2d089;
+  border-radius: 17px;
+  cursor: pointer;
+}
+
+.atalho:hover {
+  background: #ffefc9;
+}
+
+.conta {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 13px;
+  text-align: center;
+  color: #6b5a45;
+}
+
+.conta[hidden] {
+  display: none;
+}
+
+.conta strong {
+  color: var(--marrom);
+}
+
+/* Lote, validade e preço */
+.grade-entrada {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo-estoque {
+  display: block;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.grade-entrada + .campo-estoque {
+  margin-top: 12px;
+}
+
+.campo-estoque > .rotulo-fora {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.entrada-estoque {
+  height: 46px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  border-radius: 14px;
+}
+
+.entrada-estoque:focus-within {
+  border-color: var(--mel-medio);
+  box-shadow: 0 0 0 3px rgba(240, 162, 2, .2);
+}
+
+.entrada-estoque.invalido {
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, .15);
+}
+
+.entrada-estoque .icone {
+  width: 18px;
+  height: 18px;
+  color: #6b5a45;
+}
+
+.entrada-estoque input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font: 500 15px var(--fonte);
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.entrada-estoque input::placeholder {
+  color: #8d7d66;
+  opacity: 1;
+}
+
+.dica-estoque {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+.erro-estoque {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c62828;
+}
+
+.erro-estoque[hidden] {
+  display: none;
+}
+
+.novo-estoque {
+  margin: 16px 0 14px;
+  font-size: 14px;
+  text-align: center;
+  color: #2f5a14;
+}
+
+.novo-estoque strong {
+  font-weight: 800;
+}
+
+/* Ações */
+.btn-confirmar-estoque {
+  height: 54px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 18px;
+}
+
+.btn-confirmar-estoque:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn-fechar-estoque {
+  width: 100%;
+  height: 50px;
+  margin-top: 10px;
+  font: 700 15px var(--fonte);
+  color: var(--marrom);
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.btn-fechar-estoque:hover {
+  background: #fffaf0;
+}
+
+.btn-fechar-estoque:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* Aviso depois de confirmar */
+.aviso-estoque {
+  position: fixed;
+  left: 50%;
+  bottom: 168px;
+  z-index: 10;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--marrom);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(61, 42, 18, .3);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.aviso-estoque.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-estoque { transition: none; }
+}

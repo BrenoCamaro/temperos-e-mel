@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto cadastrado · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/cadastro-produto.css">
+  <link rel="stylesheet" href="css/detalhe-produto.css">
+  <link rel="stylesheet" href="css/estoque-modal.css">
+  <link rel="stylesheet" href="css/excluir-modal.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12zM7.500 8h.01"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.500"/><circle cx="17" cy="18" r="1.500"/></symbol>
+    <symbol id="i-leitura" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10l2-8H6.500"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+
+    <!-- Embalagem de biscoito (ilustração provisória até haver a foto real) -->
+    <symbol id="biscoito" viewBox="0 0 100 100">
+      <g transform="rotate(-12 50 50)">
+        <rect x="8" y="30" width="84" height="38" rx="6" fill="#7a3b1c"/>
+        <rect x="8" y="42" width="84" height="12" fill="#c28a4a"/>
+      </g>
+      <circle cx="36" cy="74" r="14" fill="#3b1f12"/>
+      <circle cx="36" cy="74" r="8" fill="none" stroke="#6d4228" stroke-width="2"/>
+      <circle cx="66" cy="72" r="14" fill="#3b1f12"/>
+      <circle cx="66" cy="72" r="8" fill="none" stroke="#6d4228" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="produtos.html" class="btn-icone" id="voltar-topo" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Produto cadastrado</h1>
+        <p>Produto já registrado no estoque</p>
+      </div>
+    </header>
+
+    <div class="detalhe">
+
+      <!-- Informações básicas -->
+      <section class="secao">
+        <h2>Informações básicas</h2>
+
+        <div class="linha-foto">
+          <!-- Troque o <svg> por <img src="..." alt="Biscoito Recheado Chocolate 130 g"> quando tiver a foto -->
+          <div class="foto-produto">
+            <svg aria-hidden="true"><use href="#biscoito"/></svg>
+          </div>
+          <span>
+            <span class="nome-foto">Foto do produto</span>
+            <span class="selo-ativo"><svg class="icone"><use href="#i-check"/></svg>Ativo no sistema</span>
+          </span>
+        </div>
+
+        <div class="campo campo-largo" style="margin-top:14px">
+          <span class="rotulo"><svg><use href="#i-etiqueta"/></svg>Nome do produto</span>
+          <span class="valor">Biscoito Recheado Chocolate 130 g</span>
+        </div>
+
+        <div class="grade-campos">
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-sacola"/></svg>Marca</span>
+            <span class="valor">Biscoitos Delícia</span>
+          </div>
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-caminhao"/></svg>Fornecedor</span>
+            <span class="valor">Distribuidora Alimentos Central</span>
+          </div>
+        </div>
+
+        <span class="subrotulo">Categoria <span class="obrigatorio">*</span></span>
+        <div class="chips">
+          <span class="chip">Óleos</span>
+          <span class="chip">Cápsulas</span>
+          <span class="chip">Açúcar</span>
+          <span class="chip">Adoçantes</span>
+          <span class="chip">Mel e derivados</span>
+          <span class="chip selecionado" aria-current="true">Biscoitos e doces</span>
+          <span class="chip">Lanches</span>
+          <span class="chip">Granel</span>
+          <span class="chip">Temperos</span>
+          <span class="chip">Outros</span>
+        </div>
+      </section>
+
+      <!-- Código de barras -->
+      <section class="secao">
+        <h2>Código de barras</h2>
+        <div class="campo campo-largo campo-codigo">
+          <div class="corpo">
+            <span class="rotulo"><svg><use href="#i-leitura"/></svg>Código (EAN)</span>
+            <span class="valor">7898912345678</span>
+          </div>
+          <a href="escanear.html" class="btn-lapis" aria-label="Ler o código de barras novamente">
+            <svg class="icone"><use href="#i-lapis"/></svg>
+          </a>
+        </div>
+        <p class="dica">Código de barras lido e identificado</p>
+      </section>
+
+      <!-- Estoque -->
+      <section class="secao">
+        <h2>Estoque</h2>
+        <span class="subrotulo" style="margin-top:0">Tipo de produto / Formato <span class="obrigatorio">*</span></span>
+        <div class="segmentos" role="group" aria-label="Formato do produto">
+          <span class="segmento selecionado" aria-current="true"><svg class="icone"><use href="#i-etiqueta"/></svg>Unidade (un.)</span>
+          <span class="segmento"><svg class="icone"><use href="#i-cubo"/></svg>Caixa (cx.)</span>
+          <span class="segmento"><svg class="icone"><use href="#i-balanca"/></svg>A granel (kg)</span>
+        </div>
+
+        <div class="grade-campos">
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-cubo"/></svg>Quantidade <span class="obrigatorio">*</span></span>
+            <span class="valor" id="valor-quantidade">24 un.</span>
+          </div>
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-pin"/></svg>Local</span>
+            <span class="valor">Prateleira A2</span>
+          </div>
+        </div>
+        <p class="dica">Estoque controlado por unidades (un.).</p>
+
+        <button type="button" class="btn-editar-estoque" id="editar-estoque" aria-haspopup="dialog">
+          <svg class="icone"><use href="#i-lapis"/></svg>Editar estoque
+        </button>
+      </section>
+
+      <!-- Preços -->
+      <section class="secao">
+        <h2>Preços</h2>
+        <div class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-carrinho"/></svg>Preço de venda</span>
+          <span class="valor" id="valor-preco">R$ 3,80</span>
+        </div>
+        <p class="dica">Preço de venda por unidade (un.).</p>
+      </section>
+
+      <!-- Lote, validade e observações -->
+      <section class="secao">
+        <h2>Lote e validade</h2>
+        <div class="grade-campos">
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-hash"/></svg>Lote</span>
+            <span class="valor" id="valor-lote">L-2410-02</span>
+          </div>
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-calendario"/></svg>Fabricação</span>
+            <span class="valor">15/10/2026</span>
+          </div>
+          <div class="campo">
+            <span class="rotulo"><svg><use href="#i-calendario"/></svg>Validade <span class="obrigatorio">*</span></span>
+            <span class="valor" id="valor-validade">15/10/2027</span>
+          </div>
+          <div class="campo com-seta">
+            <span class="rotulo"><svg><use href="#i-sino"/></svg>Avisar antes</span>
+            <span class="valor">30 dias</span>
+            <svg class="icone icone-seta"><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+
+        <h3 class="sub-titulo">Observações</h3>
+        <div class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-doc"/></svg>Descrição</span>
+          <span class="valor">Biscoito recheado sabor chocolate, crocante por fora com recheio cremoso. Pacote fechado de 130g, ideal para lanches rápidos e consumo individual. Conservar em local seco, fresco e arejado.</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="barra-acoes">
+      <button type="button" class="btn-apagar" id="apagar">
+        <svg class="icone"><use href="#i-lixeira"/></svg>Apagar produto
+      </button>
+      <a href="produtos.html" class="btn-cancelar" id="voltar-baixo">Voltar</a>
+      <a href="cadastro-produto.html" class="btn-primario btn-salvar">Editar produto</a>
+    </div>
+  </main>
+
+  <!-- Modal: excluir produto -->
+  <dialog class="modal-excluir" id="modal-excluir" aria-labelledby="excluir-titulo" aria-describedby="excluir-texto">
+    <div class="card">
+      <span class="selo-excluir" aria-hidden="true"><svg class="icone"><use href="#i-lixeira"/></svg></span>
+      <h2 id="excluir-titulo">Excluir produto?</h2>
+      <p class="texto-excluir" id="excluir-texto">Deseja remover <strong id="excluir-nome"></strong> do estoque? Essa ação não pode ser desfeita.</p>
+      <div class="acoes-excluir">
+        <button type="button" class="btn-cancelar-excluir" id="cancelar-exclusao" autofocus>Cancelar</button>
+        <button type="button" class="btn-confirmar-excluir" id="confirmar-exclusao">Excluir</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: adicionar ao estoque -->
+  <dialog class="modal-estoque" id="modal-estoque" aria-labelledby="estoque-titulo">
+    <form class="folha-estoque" id="form-estoque" novalidate>
+      <header class="estoque-topo">
+        <span class="selo-estoque" aria-hidden="true"><svg class="icone"><use href="#i-cubo"/></svg></span>
+        <h2 id="estoque-titulo">Adicionar ao estoque</h2>
+        <p class="estoque-produto" id="estoque-produto"></p>
+        <p class="estoque-atual" id="estoque-atual"></p>
+      </header>
+
+      <span class="estoque-rotulo" id="rotulo-entrada">Tipo de entrada / Unidade</span>
+      <div class="segmentos" role="radiogroup" aria-labelledby="rotulo-entrada">
+        <label class="segmento"><input type="radio" name="entrada" value="unidade" checked><svg class="icone"><use href="#i-etiqueta"/></svg>Unidades (un.)</label>
+        <label class="segmento"><input type="radio" name="entrada" value="caixa"><svg class="icone"><use href="#i-cubo"/></svg>Caixas (cx.)</label>
+        <label class="segmento"><input type="radio" name="entrada" value="granel"><svg class="icone"><use href="#i-balanca"/></svg>Granel (kg)</label>
+      </div>
+
+      <!-- Só aparece em "Caixas" -->
+      <div class="bloco-estoque" id="bloco-caixa" hidden>
+        <span class="bloco-rotulo"><svg class="icone"><use href="#i-cubo"/></svg>Unidades por caixa</span>
+        <div class="bloco-controle">
+          <button type="button" class="passo passo-mini" id="upc-menos" aria-label="Diminuir unidades por caixa"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <input type="text" id="upc" inputmode="numeric" maxlength="3" value="12" aria-label="Unidades por caixa">
+          <span class="sufixo">un.</span>
+          <button type="button" class="passo passo-mini" id="upc-mais" aria-label="Aumentar unidades por caixa"><svg class="icone"><use href="#i-mais"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Só aparece em "Granel" -->
+      <div class="bloco-estoque" id="bloco-peso" hidden>
+        <span class="bloco-rotulo"><svg class="icone"><use href="#i-balanca"/></svg>Peso do produto</span>
+        <div class="bloco-controle">
+          <button type="button" class="passo passo-mini" id="peso-menos" aria-label="Diminuir peso"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <input type="text" id="peso" inputmode="decimal" maxlength="7" value="1,00" aria-label="Peso do produto">
+          <button type="button" class="passo passo-mini" id="peso-mais" aria-label="Aumentar peso"><svg class="icone"><use href="#i-mais"/></svg></button>
+          <span class="seletor-medida">
+            <select id="medida" aria-label="Unidade de medida">
+              <option value="kg" selected>kg</option>
+              <option value="g">g</option>
+              <option value="l">L</option>
+              <option value="ml">mL</option>
+            </select>
+            <svg class="icone"><use href="#i-chevron"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="bloco-qtd">
+        <span class="bloco-qtd-titulo"><svg class="icone"><use href="#i-mais"/></svg>Quantidade recebida</span>
+        <div class="qtd-controle">
+          <button type="button" class="passo passo-grande" id="qtd-menos" aria-label="Diminuir quantidade"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <label class="qtd-valor">
+            <input type="text" id="qtd" inputmode="numeric" maxlength="4" value="1" aria-label="Quantidade recebida">
+            <span id="qtd-unidade">un.</span>
+          </label>
+          <button type="button" class="passo passo-grande" id="qtd-mais" aria-label="Aumentar quantidade"><svg class="icone"><use href="#i-mais"/></svg></button>
+        </div>
+      </div>
+
+      <div class="atalhos" id="atalhos">
+        <button type="button" class="atalho" data-soma="1">+1 un</button>
+        <button type="button" class="atalho" data-soma="2">+2 un</button>
+        <button type="button" class="atalho" data-soma="5">+5 un</button>
+        <button type="button" class="atalho" data-soma="10">+10 un</button>
+      </div>
+      <p class="conta" id="conta" hidden></p>
+
+      <div class="grade-entrada">
+        <label class="campo-estoque">
+          <span class="rotulo-fora">Código do lote</span>
+          <span class="entrada-estoque"><input type="text" id="lote" placeholder="Ex.: L024-B" autocomplete="off"></span>
+        </label>
+        <label class="campo-estoque">
+          <span class="rotulo-fora">Data de validade <span class="obrigatorio">*</span></span>
+          <span class="entrada-estoque" id="caixa-validade">
+            <svg class="icone"><use href="#i-calendario"/></svg>
+            <input type="text" id="validade" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="erro-validade">
+          </span>
+        </label>
+      </div>
+      <p class="erro-estoque" id="erro-validade" role="alert" hidden>Informe uma data de validade válida (dd/mm/aaaa).</p>
+
+      <label class="campo-estoque">
+        <span class="rotulo-fora">Preço de venda</span>
+        <span class="entrada-estoque"><input type="text" id="preco" placeholder="R$ 0,00" inputmode="numeric" autocomplete="off"></span>
+      </label>
+      <p class="dica-estoque" id="ultimo-preco"></p>
+
+      <p class="novo-estoque" id="novo-estoque" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="btn-primario btn-confirmar-estoque" id="confirmar-estoque">Confirmar adição</button>
+      <button type="button" class="btn-fechar-estoque" data-fechar>Cancelar</button>
+    </form>
+  </dialog>
+
+  <div class="aviso-estoque" id="aviso-estoque" role="status" aria-live="polite"></div>
+
+  <script>
+    // Volta para a tela de onde o usuário veio (principal ou lista de produtos)
+    document.querySelectorAll('#voltar-topo, #voltar-baixo').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (document.referrer) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    });
+
+    // Modal de confirmação ao apagar o produto
+    const modalExcluir = document.getElementById('modal-excluir');
+
+    document.getElementById('apagar').addEventListener('click', () => {
+      document.getElementById('excluir-nome').textContent =
+        document.querySelector('.detalhe .valor').textContent;
+      modalExcluir.showModal();
+    });
+
+    document.getElementById('cancelar-exclusao').addEventListener('click', () => modalExcluir.close());
+
+    modalExcluir.addEventListener('click', (e) => {
+      if (e.target === modalExcluir) modalExcluir.close();
+    });
+
+    document.getElementById('confirmar-exclusao').addEventListener('click', () => {
+      // Com back-end, chame a API de exclusão aqui antes de voltar para a lista
+      location.href = 'produtos.html';
+    });
+  </script>
+  <script src="js/estoque-modal.js"></script>
+  <script>
+    // Dados do produto: com back-end, troque pelo retorno da API
+    const produto = { atual: 24, preco: 3.8 };
+
+    document.getElementById('editar-estoque').addEventListener('click', () => {
+      EstoqueModal.abrir({
+        nome: document.querySelector('.detalhe .valor').textContent,
+        atual: produto.atual,
+        preco: produto.preco,
+        lote: document.getElementById('valor-lote').textContent,
+        aoConfirmar(r) {
+          produto.atual = r.novoEstoque;
+          if (r.preco > 0) produto.preco = r.preco;
+
+          document.getElementById('valor-quantidade').textContent = EstoqueModal.numero(produto.atual) + ' un.';
+          document.getElementById('valor-preco').textContent = EstoqueModal.moeda(produto.preco);
+          document.getElementById('valor-validade').textContent = r.validade;
+          if (r.lote) document.getElementById('valor-lote').textContent = r.lote;
+
+          EstoqueModal.avisar('Estoque atualizado: ' + EstoqueModal.numero(produto.atual) + ' un.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

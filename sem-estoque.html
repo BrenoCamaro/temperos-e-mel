@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sem estoque · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/estoque-modal.css">
+  <link rel="stylesheet" href="css/sem-estoque.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-ordenar" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12zM7.500 8h.01"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Sem estoque</h1>
+        <p id="total">6 produtos esgotados</p>
+      </div>
+      <button type="button" class="btn-icone" id="abrir-filtro" aria-label="Filtros" aria-haspopup="dialog">
+        <svg class="icone"><use href="#i-ordenar"/></svg>
+      </button>
+    </header>
+
+    <div class="alerta-reposicao" role="note">
+      <span class="alerta-icone" aria-hidden="true">
+        <svg class="icone"><use href="#i-alerta"/></svg>
+      </span>
+      <div>
+        <strong>Atenção: reposição necessária</strong>
+        <p>Esses produtos não podem ser vendidos no caixa.</p>
+      </div>
+    </div>
+
+    <div class="pesquisa">
+      <label class="busca">
+        <svg class="icone"><use href="#i-busca"/></svg>
+        <input type="search" id="busca" placeholder="Pesquisar produtos sem estoque..." aria-label="Pesquisar produtos sem estoque">
+      </label>
+    </div>
+
+    <div class="filtro-categorias" role="group" aria-label="Filtrar por categoria">
+      <button type="button" class="chip-categoria" data-categoria="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip-categoria" data-categoria="mel" aria-pressed="false">Mel</button>
+      <button type="button" class="chip-categoria" data-categoria="oleos" aria-pressed="false">Óleos</button>
+      <button type="button" class="chip-categoria" data-categoria="capsulas" aria-pressed="false">Cápsulas</button>
+      <button type="button" class="chip-categoria" data-categoria="acucar" aria-pressed="false">Açúcar</button>
+      <button type="button" class="chip-categoria" data-categoria="adocantes" aria-pressed="false">Adoçantes</button>
+      <button type="button" class="chip-categoria" data-categoria="granel" aria-pressed="false">Granel</button>
+      <button type="button" class="chip-categoria" data-categoria="temperos" aria-pressed="false">Temperos</button>
+    </div>
+
+    <ul class="lista-esgotados" id="lista">
+      <li class="item-esgotado" data-categoria="mel" data-lote="0288" data-preco="26.5" data-dias="2">
+        <span class="foto-esgotado mel" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Mel de Laranjeira 300 g</h2>
+          <p class="detalhes">Mel · Lote 0288 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 2 dias</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Mel de Laranjeira 300 g">Repor</button>
+      </li>
+
+      <li class="item-esgotado" data-categoria="oleos" data-lote="0341" data-preco="36.9" data-dias="3">
+        <span class="foto-esgotado oleo" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Óleo de Coco Extra Virgem 500 ml</h2>
+          <p class="detalhes">Óleos · Lote 0341 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 3 dias</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Óleo de Coco Extra Virgem 500 ml">Repor</button>
+      </li>
+
+      <li class="item-esgotado" data-categoria="capsulas" data-lote="0377" data-preco="54.9" data-dias="5">
+        <span class="foto-esgotado capsula" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Cúrcuma em Cápsulas</h2>
+          <p class="detalhes">Cápsulas · Lote 0377 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 5 dias</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Cúrcuma em Cápsulas">Repor</button>
+      </li>
+
+      <li class="item-esgotado" data-categoria="acucar" data-lote="0402" data-preco="14.9" data-dias="1">
+        <span class="foto-esgotado acucar" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Açúcar Demerara 1 kg</h2>
+          <p class="detalhes">Açúcar · Lote 0402 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 1 dia</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Açúcar Demerara 1 kg">Repor</button>
+      </li>
+
+      <li class="item-esgotado" data-categoria="adocantes" data-lote="0455" data-preco="12.9" data-dias="6">
+        <span class="foto-esgotado adocante" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Adoçante de Stevia 100 ml</h2>
+          <p class="detalhes">Adoçantes · Lote 0455 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 6 dias</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Adoçante de Stevia 100 ml">Repor</button>
+      </li>
+
+      <li class="item-esgotado" data-categoria="temperos" data-lote="0519" data-preco="9.9" data-dias="9">
+        <span class="foto-esgotado tempero" aria-hidden="true"></span>
+        <div class="info-esgotado">
+          <h2>Mix de Ervas Finas 50 g</h2>
+          <p class="detalhes">Temperos · Lote 0519 · 0 un.</p>
+          <span class="status status-zero">Esgotado há 9 dias</span>
+        </div>
+        <button type="button" class="btn-repor" aria-label="Repor Mix de Ervas Finas 50 g">Repor</button>
+      </li>
+    </ul>
+
+    <p class="vazio" id="vazio" role="status" hidden>Nenhum produto encontrado.</p>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item ativo" aria-current="page">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <!-- Modal: filtros -->
+  <dialog class="modal-filtro" id="modal-filtro" aria-labelledby="filtro-titulo">
+    <form class="folha-filtro" id="form-filtro">
+      <span class="alca" aria-hidden="true"></span>
+
+      <header class="filtro-topo">
+        <h2 id="filtro-titulo">Filtros</h2>
+        <button type="button" class="btn-fechar-filtro" data-fechar-filtro aria-label="Fechar">
+          <svg class="icone"><use href="#i-fechar"/></svg>
+        </button>
+      </header>
+
+      <fieldset class="grupo-filtro">
+        <legend>Ordenar por</legend>
+        <div class="lista-ordem">
+          <label class="opcao-ordem"><input type="radio" name="ordem" value="antigo" checked><span>Mais tempo esgotado</span><i class="radio-falso" aria-hidden="true"></i></label>
+          <label class="opcao-ordem"><input type="radio" name="ordem" value="recente"><span>Esgotados recentemente</span><i class="radio-falso" aria-hidden="true"></i></label>
+          <label class="opcao-ordem"><input type="radio" name="ordem" value="nome"><span>Nome (A–Z)</span><i class="radio-falso" aria-hidden="true"></i></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Categoria</legend>
+        <div class="chips-filtro">
+          <label class="chip-filtro"><input type="radio" name="categoria" value="todos" checked>Todas</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="mel">Mel</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="oleos">Óleos</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="capsulas">Cápsulas</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="acucar">Açúcar</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="adocantes">Adoçantes</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="granel">Granel</label>
+          <label class="chip-filtro"><input type="radio" name="categoria" value="temperos">Temperos</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-filtro">
+        <legend>Esgotado há</legend>
+        <div class="chips-filtro">
+          <label class="chip-filtro"><input type="radio" name="periodo" value="todos" checked>Qualquer data</label>
+          <label class="chip-filtro"><input type="radio" name="periodo" value="ate3">Até 3 dias</label>
+          <label class="chip-filtro"><input type="radio" name="periodo" value="de4a7">4 a 7 dias</label>
+          <label class="chip-filtro"><input type="radio" name="periodo" value="mais7">Mais de 1 semana</label>
+        </div>
+      </fieldset>
+
+      <div class="acoes-filtro">
+        <button type="button" class="btn-limpar-filtro" id="limpar-filtro">Limpar</button>
+        <button type="submit" class="btn-primario btn-aplicar-filtro">Aplicar filtros</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: repor produto -->
+  <dialog class="modal-estoque" id="modal-estoque" aria-labelledby="estoque-titulo">
+    <form class="folha-estoque" id="form-estoque" novalidate>
+      <header class="estoque-topo">
+        <span class="selo-estoque" aria-hidden="true"><svg class="icone"><use href="#i-cubo"/></svg></span>
+        <h2 id="estoque-titulo">Repor produto</h2>
+        <p class="estoque-produto" id="estoque-produto"></p>
+        <p class="estoque-atual" id="estoque-atual"></p>
+      </header>
+
+      <span class="estoque-rotulo" id="rotulo-entrada">Tipo de entrada / Unidade</span>
+      <div class="segmentos" role="radiogroup" aria-labelledby="rotulo-entrada">
+        <label class="segmento"><input type="radio" name="entrada" value="unidade" checked><svg class="icone"><use href="#i-etiqueta"/></svg>Unidades (un.)</label>
+        <label class="segmento"><input type="radio" name="entrada" value="caixa"><svg class="icone"><use href="#i-cubo"/></svg>Caixas (cx.)</label>
+        <label class="segmento"><input type="radio" name="entrada" value="granel"><svg class="icone"><use href="#i-balanca"/></svg>Granel (kg)</label>
+      </div>
+
+      <!-- Só aparece em "Caixas" -->
+      <div class="bloco-estoque" id="bloco-caixa" hidden>
+        <span class="bloco-rotulo"><svg class="icone"><use href="#i-cubo"/></svg>Unidades por caixa</span>
+        <div class="bloco-controle">
+          <button type="button" class="passo passo-mini" id="upc-menos" aria-label="Diminuir unidades por caixa"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <input type="text" id="upc" inputmode="numeric" maxlength="3" value="12" aria-label="Unidades por caixa">
+          <span class="sufixo">un.</span>
+          <button type="button" class="passo passo-mini" id="upc-mais" aria-label="Aumentar unidades por caixa"><svg class="icone"><use href="#i-mais"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Só aparece em "Granel" -->
+      <div class="bloco-estoque" id="bloco-peso" hidden>
+        <span class="bloco-rotulo"><svg class="icone"><use href="#i-balanca"/></svg>Peso do produto</span>
+        <div class="bloco-controle">
+          <button type="button" class="passo passo-mini" id="peso-menos" aria-label="Diminuir peso"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <input type="text" id="peso" inputmode="decimal" maxlength="7" value="1,00" aria-label="Peso do produto">
+          <button type="button" class="passo passo-mini" id="peso-mais" aria-label="Aumentar peso"><svg class="icone"><use href="#i-mais"/></svg></button>
+          <span class="seletor-medida">
+            <select id="medida" aria-label="Unidade de medida">
+              <option value="kg" selected>kg</option>
+              <option value="g">g</option>
+              <option value="l">L</option>
+              <option value="ml">mL</option>
+            </select>
+            <svg class="icone"><use href="#i-chevron"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="bloco-qtd">
+        <span class="bloco-qtd-titulo"><svg class="icone"><use href="#i-mais"/></svg>Quantidade recebida</span>
+        <div class="qtd-controle">
+          <button type="button" class="passo passo-grande" id="qtd-menos" aria-label="Diminuir quantidade"><svg class="icone"><use href="#i-menos"/></svg></button>
+          <label class="qtd-valor">
+            <input type="text" id="qtd" inputmode="numeric" maxlength="4" value="1" aria-label="Quantidade recebida">
+            <span id="qtd-unidade">un.</span>
+          </label>
+          <button type="button" class="passo passo-grande" id="qtd-mais" aria-label="Aumentar quantidade"><svg class="icone"><use href="#i-mais"/></svg></button>
+        </div>
+      </div>
+
+      <div class="atalhos" id="atalhos">
+        <button type="button" class="atalho" data-soma="1">+1 un</button>
+        <button type="button" class="atalho" data-soma="2">+2 un</button>
+        <button type="button" class="atalho" data-soma="5">+5 un</button>
+        <button type="button" class="atalho" data-soma="10">+10 un</button>
+      </div>
+      <p class="conta" id="conta" hidden></p>
+
+      <div class="grade-entrada">
+        <label class="campo-estoque">
+          <span class="rotulo-fora">Código do lote</span>
+          <span class="entrada-estoque"><input type="text" id="lote" placeholder="Ex.: L024-B" autocomplete="off"></span>
+        </label>
+        <label class="campo-estoque">
+          <span class="rotulo-fora">Data de validade <span class="obrigatorio">*</span></span>
+          <span class="entrada-estoque" id="caixa-validade">
+            <svg class="icone"><use href="#i-calendario"/></svg>
+            <input type="text" id="validade" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="erro-validade">
+          </span>
+        </label>
+      </div>
+      <p class="erro-estoque" id="erro-validade" role="alert" hidden>Informe uma data de validade válida (dd/mm/aaaa).</p>
+
+      <label class="campo-estoque">
+        <span class="rotulo-fora">Preço de venda</span>
+        <span class="entrada-estoque"><input type="text" id="preco" placeholder="R$ 0,00" inputmode="numeric" autocomplete="off"></span>
+      </label>
+      <p class="dica-estoque" id="ultimo-preco"></p>
+
+      <p class="novo-estoque" id="novo-estoque" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="btn-primario btn-confirmar-estoque" id="confirmar-estoque">Confirmar reposição</button>
+      <button type="button" class="btn-fechar-estoque" data-fechar>Cancelar</button>
+    </form>
+  </dialog>
+
+  <div class="aviso-estoque" id="aviso-estoque" role="status" aria-live="polite"></div>
+
+  <script src="js/estoque-modal.js"></script>
+  <script>
+    const lista = document.getElementById('lista');
+    let itens = [...document.querySelectorAll('.item-esgotado')];
+    const chips = document.querySelectorAll('.chip-categoria');
+    const campoBusca = document.getElementById('busca');
+    const vazio = document.getElementById('vazio');
+    const modalFiltro = document.getElementById('modal-filtro');
+    const formFiltro = document.getElementById('form-filtro');
+    const botaoFiltro = document.getElementById('abrir-filtro');
+
+    // Filtros aplicados (o mesmo estado vale para os chips da tela e para o modal)
+    const padrao = { ordem: 'antigo', categoria: 'todos', periodo: 'todos' };
+    const filtros = { ...padrao };
+
+    const normalizar = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    const periodos = {
+      todos: () => true,
+      ate3:  (d) => d <= 3,
+      de4a7: (d) => d >= 4 && d <= 7,
+      mais7: (d) => d > 7
+    };
+
+    const ordens = {
+      antigo:  (a, b) => Number(b.dataset.dias) - Number(a.dataset.dias),
+      recente: (a, b) => Number(a.dataset.dias) - Number(b.dataset.dias),
+      nome:    (a, b) => a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent, 'pt-BR')
+    };
+
+    // Contagem de esgotados no topo
+    function atualizarTotal() {
+      const total = itens.length;
+      document.getElementById('total').textContent = total === 0
+        ? 'Nenhum produto esgotado'
+        : total + (total === 1 ? ' produto esgotado' : ' produtos esgotados');
+    }
+
+    // Bolinha no botão de filtro quando há algum filtro fora do padrão
+    function atualizarIndicador() {
+      const ativo = Object.keys(padrao).some((k) => filtros[k] !== padrao[k]);
+      botaoFiltro.classList.toggle('com-filtro', ativo);
+      botaoFiltro.setAttribute('aria-label', ativo ? 'Filtros, com filtros ativos' : 'Filtros');
+    }
+
+    function filtrar() {
+      const termo = normalizar(campoBusca.value.trim());
+      let visiveis = 0;
+
+      [...itens].sort(ordens[filtros.ordem]).forEach((item) => {
+        lista.appendChild(item);
+        const nome = normalizar(item.querySelector('h2').textContent);
+        const mostrar = (filtros.categoria === 'todos' || item.dataset.categoria === filtros.categoria)
+          && periodos[filtros.periodo](Number(item.dataset.dias))
+          && nome.includes(termo);
+        item.hidden = !mostrar;
+        if (mostrar) visiveis++;
+      });
+
+      vazio.textContent = itens.length === 0
+        ? 'Tudo reposto! Não há produtos sem estoque.'
+        : 'Nenhum produto encontrado.';
+      vazio.hidden = visiveis > 0;
+      atualizarIndicador();
+    }
+
+    // Chips de categoria da tela
+    function marcarChip(categoria) {
+      chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.categoria === categoria));
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        filtros.categoria = chip.dataset.categoria;
+        marcarChip(filtros.categoria);
+        filtrar();
+      });
+    });
+
+    campoBusca.addEventListener('input', filtrar);
+
+    // Modal de filtros
+    function preencherFormulario(valores) {
+      Object.keys(padrao).forEach((nome) => {
+        formFiltro.querySelector(`input[name="${nome}"][value="${valores[nome]}"]`).checked = true;
+      });
+    }
+
+    botaoFiltro.addEventListener('click', () => {
+      preencherFormulario(filtros);
+      modalFiltro.showModal();
+    });
+
+    modalFiltro.querySelector('[data-fechar-filtro]').addEventListener('click', () => modalFiltro.close());
+    modalFiltro.addEventListener('click', (e) => {
+      if (e.target === modalFiltro) modalFiltro.close();
+    });
+
+    document.getElementById('limpar-filtro').addEventListener('click', () => preencherFormulario(padrao));
+
+    formFiltro.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dados = new FormData(formFiltro);
+      Object.keys(padrao).forEach((nome) => { filtros[nome] = dados.get(nome); });
+      marcarChip(filtros.categoria);
+      filtrar();
+      modalFiltro.close();
+    });
+
+    // Repor: abre o modal com os dados do produto clicado
+    document.querySelectorAll('.btn-repor').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        const item = botao.closest('.item-esgotado');
+        const nome = item.querySelector('h2').textContent;
+
+        EstoqueModal.abrir({
+          nome,
+          atual: 0,
+          preco: Number(item.dataset.preco),
+          lote: item.dataset.lote,
+          aoConfirmar(r) {
+            // Com back-end, salve a reposição na API antes de tirar o item da lista
+            itens = itens.filter((i) => i !== item);
+            item.remove();
+            atualizarTotal();
+            filtrar();
+            EstoqueModal.avisar(`${nome} reposto: ${EstoqueModal.numero(r.novoEstoque)} un.`);
+          }
+        });
+      });
+    });
+
+    atualizarTotal();
+    filtrar();
+  </script>
+</body>
+</html>

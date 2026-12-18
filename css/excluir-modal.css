@@ -1,0 +1,111 @@
+/* Modal "Excluir produto?" (detalhe-produto.html) */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.modal-excluir {
+  width: calc(100% - 48px);
+  max-width: 346px;
+  margin: auto;
+  padding: 0;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.modal-excluir::backdrop {
+  background: rgba(10, 7, 3, .5);
+  backdrop-filter: blur(2px);
+}
+
+.modal-excluir[open] .card {
+  animation: surgir-excluir .2s ease-out;
+}
+
+@keyframes surgir-excluir {
+  from { transform: scale(.96); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-excluir[open] .card { animation: none; }
+}
+
+.modal-excluir .card {
+  padding: 26px 20px 20px;
+  border-radius: 28px;
+}
+
+.selo-excluir {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  color: #c93a2e;
+  background: #fde0dc;
+  border-radius: 50%;
+}
+
+.selo-excluir .icone {
+  width: 26px;
+  height: 26px;
+}
+
+.modal-excluir h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.texto-excluir {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5c4a33;
+}
+
+.texto-excluir strong {
+  color: var(--marrom);
+  font-weight: 800;
+}
+
+.acoes-excluir {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.acoes-excluir button {
+  height: 50px;
+  font: 800 15px var(--fonte);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.btn-cancelar-excluir {
+  color: var(--marrom);
+  background: #fff;
+  border: 1.5px solid #f2d089;
+}
+
+.btn-cancelar-excluir:hover {
+  background: #fffaf0;
+}
+
+.btn-confirmar-excluir {
+  color: #fff;
+  background: #c93a2e;
+  border: 0;
+}
+
+.btn-confirmar-excluir:hover {
+  filter: brightness(1.07);
+}
+
+.acoes-excluir button:focus-visible {
+  outline: 3px solid #c62828;
+  outline-offset: 3px;
+}

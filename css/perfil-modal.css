@@ -1,0 +1,155 @@
+/* Modal do perfil: abre ao tocar no botão com a foto/ícone do usuário (.btn-icone.perfil) */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.modal-perfil {
+  width: calc(100% - 48px);
+  max-width: 346px;
+  margin: auto;
+  padding: 0;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.modal-perfil::backdrop {
+  background: rgba(255, 244, 222, .5);
+  backdrop-filter: blur(6px);
+}
+
+.modal-perfil[open] .cartao-perfil {
+  animation: surgir-perfil .2s ease-out;
+}
+
+@keyframes surgir-perfil {
+  from { transform: scale(.96); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-perfil[open] .cartao-perfil { animation: none; }
+}
+
+.cartao-perfil {
+  position: relative;
+  padding: 32px 20px 22px;
+  text-align: center;
+  background: #fff9ed;
+  border: 1px solid #f6e3bf;
+  border-radius: 26px;
+  box-shadow: 0 20px 45px rgba(120, 65, 0, .22);
+}
+
+.btn-fechar-perfil {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn-fechar-perfil .icone {
+  width: 20px;
+  height: 20px;
+}
+
+.avatar-perfil {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: linear-gradient(135deg, #ffc83d, #ee9b00);
+  border-radius: 50%;
+  box-shadow: 0 10px 22px rgba(214, 130, 0, .4);
+}
+
+.avatar-perfil .icone {
+  width: 36px;
+  height: 36px;
+}
+
+.nome-perfil {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.empresa-perfil {
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #ffe9a8;
+  border-radius: 16px;
+}
+
+.divisor-perfil {
+  height: 1px;
+  margin: 20px 0 6px;
+  background: #f0dcb4;
+  border: 0;
+}
+
+.acoes-perfil {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.acao-perfil {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 700 15px var(--fonte);
+  color: var(--marrom);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #f2d9a6;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.acao-perfil .icone {
+  width: 18px;
+  height: 18px;
+  color: #d98a00;
+}
+
+.acao-perfil:hover {
+  background: #fffaf0;
+}
+
+.acao-perfil.sair {
+  color: #b3261e;
+  background: #fdeceb;
+  border-color: #e8a09a;
+}
+
+.acao-perfil.sair .icone {
+  color: #b3261e;
+}
+
+.acao-perfil.sair:hover {
+  background: #fbe0de;
+}
+
+.acao-perfil:focus-visible,
+.btn-fechar-perfil:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}

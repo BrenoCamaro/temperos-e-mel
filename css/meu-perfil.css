@@ -1,0 +1,180 @@
+/* Tela "Meu perfil": usa base, componentes (campos) e app.css */
+
+.tela-app {
+  background: linear-gradient(#ffe39a 0, #fff1d2 280px, #fff4de 520px);
+  background-attachment: scroll;
+}
+
+.app {
+  padding-bottom: 112px;
+}
+
+.topo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-pagina .btn-icone {
+  flex: none;
+  color: var(--marrom);
+  text-decoration: none;
+}
+
+.topo-pagina h1 {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.4px;
+}
+
+.topo-pagina p {
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+/* Cartão do usuário */
+.cartao-usuario {
+  margin-top: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fffaf0;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(180, 120, 20, .1);
+}
+
+.avatar-usuario {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: linear-gradient(145deg, #ffc83d, #ee9b00);
+  border-radius: 20px;
+}
+
+.avatar-usuario .icone {
+  width: 32px;
+  height: 32px;
+}
+
+.cartao-usuario > div {
+  min-width: 0;
+}
+
+.cartao-usuario h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.cartao-usuario p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+/* Formulário */
+.form-perfil {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.secao-perfil {
+  min-width: 0;
+  padding: 16px;
+  background: #fffaf0;
+  border: 0;
+  border-radius: 26px;
+  box-shadow: 0 6px 18px rgba(180, 120, 20, .1);
+}
+
+.secao-perfil > h2 {
+  margin-bottom: 14px;
+  font-size: 19px;
+  letter-spacing: -.2px;
+}
+
+.grade-perfil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.grade-perfil + .campo,
+.campo + .grade-perfil,
+.grade-perfil + .grade-perfil,
+.campo + .campo {
+  margin-top: 10px;
+}
+
+.grade-perfil.numero-complemento {
+  grid-template-columns: 1fr 1.7fr;
+}
+
+.grade-perfil.cidade-estado {
+  grid-template-columns: 2fr 1fr;
+}
+
+.secao-perfil .rotulo {
+  color: #6b4a10;
+}
+
+/* Campo só de leitura (status) */
+div.campo {
+  cursor: default;
+}
+
+.valor-campo {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Barra de ações fixa */
+.barra-acoes {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  padding: 14px 16px 18px;
+  display: flex;
+  gap: 14px;
+  transform: translateX(-50%);
+  background: rgba(255, 250, 240, .94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -6px 20px rgba(150, 90, 0, .1);
+}
+
+.barra-acoes .btn-salvar,
+.barra-acoes .btn-cancelar {
+  flex: 1;
+  height: 54px;
+  border-radius: 27px;
+}
+
+.btn-salvar {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.btn-cancelar {
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--marrom);
+  text-decoration: none;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 6px 16px rgba(180, 120, 20, .14);
+}
+
+.btn-cancelar:hover {
+  background: #fffaf0;
+}

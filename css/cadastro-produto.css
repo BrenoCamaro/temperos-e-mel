@@ -1,0 +1,320 @@
+.tela-app {
+  background: linear-gradient(#ffe39a 0, #fff1d2 280px, #fff4de 520px);
+  background-attachment: scroll;
+}
+
+.app {
+  padding-bottom: 112px;
+}
+
+.topo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-pagina .btn-icone {
+  flex: none;
+  text-decoration: none;
+  background: #fffaf0;
+}
+
+.topo-pagina h1 {
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.topo-pagina p {
+  font-size: 13px;
+  color: #6b5a45;
+}
+
+/* Seções */
+form {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.secao {
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border: 0;
+  border-radius: 26px;
+  box-shadow: 0 6px 18px rgba(180, 120, 20, .1);
+}
+
+.secao > h2,
+.secao > legend {
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+
+.grade-campos {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.secao > .campo,
+.secao > .grade-campos + .campo {
+  margin-top: 10px;
+}
+
+.secao > h2 + .campo,
+.secao > h2 + .grade-campos {
+  margin-top: 0;
+}
+
+.obrigatorio {
+  color: #d98a00;
+}
+
+.subrotulo {
+  display: block;
+  margin: 16px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Foto */
+.linha-foto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.linha-foto .foto-caixa {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  background: #ffe6a8;
+  border: 2px dashed #f0b92e;
+  border-radius: 20px;
+  color: var(--marrom);
+}
+
+.linha-foto strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.linha-foto span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5c4a33;
+}
+
+.linha-foto input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.linha-foto:has(input:focus-visible) .foto-caixa {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Categorias */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  position: relative;
+  height: 40px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--creme);
+  border: 1px solid var(--creme-borda);
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(input:checked) {
+  background: linear-gradient(135deg, #ffd24a, #f5a800);
+  border-color: #f5a800;
+  font-weight: 700;
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Código de barras */
+.campo-codigo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.campo-codigo .corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-lapis {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: linear-gradient(135deg, #ffc83d, #ee9b00);
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .35);
+}
+
+.dica {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5c4a33;
+}
+
+/* Formato do produto */
+.segmentos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--creme);
+  border: 1px solid var(--creme-borda);
+  border-radius: 18px;
+}
+
+.segmento {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.segmento input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmento .icone {
+  width: 14px;
+  height: 14px;
+}
+
+.segmento:has(input:checked) {
+  font-weight: 700;
+  background: #fcd876;
+}
+
+.segmento:has(input:focus-visible) {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Campos com particularidades */
+.campo[hidden] {
+  display: none;
+}
+
+.com-seta {
+  position: relative;
+}
+
+.com-seta .icone-seta {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.campo textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 0;
+  font: 500 15px var(--fonte);
+  line-height: 1.4;
+  color: var(--marrom);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: none;
+}
+
+/* Barra de ações fixa */
+.barra-acoes {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  padding: 14px 16px 18px;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+  background: rgba(255, 250, 240, .94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -6px 20px rgba(150, 90, 0, .1);
+}
+
+.btn-cancelar {
+  flex: none;
+  width: 112px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--marrom);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #ecdcc0;
+  border-radius: 16px;
+}
+
+.btn-salvar {
+  flex: 1;
+  height: 52px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+  border-radius: 16px;
+}

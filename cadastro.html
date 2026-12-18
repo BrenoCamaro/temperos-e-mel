@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21V9l7-4v16M10 21h11V11l-5-2v12M6 12h1M6 16h1M14 14h1M14 17h1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10v4M12 17v3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  </svg>
+
+  <main class="conteudo">
+    <section class="card card-cadastro">
+      <svg class="logo" viewBox="0 0 80 82" role="img" aria-label="Logo TM">
+        <defs>
+          <linearGradient id="mel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f5a800"/>
+            <stop offset="1" stop-color="#d57a00"/>
+          </linearGradient>
+        </defs>
+        <polygon class="logo-hex" points="36,6 69,24 69,62 36,80 3,62 3,24" fill="url(#mel)"/>
+        <polygon points="68,1 77,6 77,16 68,21 59,16 59,6" fill="#ffe08a"/>
+        <text x="36" y="53" text-anchor="middle">TM</text>
+      </svg>
+
+      <h1>Criar conta</h1>
+      <p class="subtitulo">Preencha seus dados para concluir o cadastro</p>
+
+      <form action="aprovacao.html" method="post" novalidate>
+        <label class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-user"/></svg>Nome completo</span>
+          <input type="text" name="nome" placeholder="Digite seu nome completo" autocomplete="name" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-card"/></svg>CPF</span>
+          <input type="text" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-phone"/></svg>Telefone</span>
+          <input type="tel" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" required>
+        </label>
+
+        <label class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-map"/></svg>Estado</span>
+          <select name="estado" required>
+            <option value="" selected disabled>Selecione seu estado</option>
+            <option>Acre</option><option>Alagoas</option><option>Amapá</option>
+            <option>Amazonas</option><option>Bahia</option><option>Ceará</option>
+            <option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option>
+            <option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option>
+            <option>Minas Gerais</option><option>Pará</option><option>Paraíba</option>
+            <option>Paraná</option><option>Pernambuco</option><option>Piauí</option>
+            <option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option>
+            <option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option>
+            <option>São Paulo</option><option>Sergipe</option><option>Tocantins</option>
+          </select>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-city"/></svg>Cidade</span>
+          <input type="text" name="cidade" placeholder="Águas Claras" autocomplete="address-level2" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-pin"/></svg>CEP</span>
+          <input type="text" name="cep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" required>
+        </label>
+
+        <label class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-road"/></svg>Endereço</span>
+          <input type="text" name="endereco" placeholder="Rua, avenida, logradouro..." autocomplete="street-address" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-home"/></svg>Número</span>
+          <input type="text" name="numero" placeholder="123" inputmode="numeric" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-plus"/></svg>Complemento</span>
+          <input type="text" name="complemento" placeholder="Apto, bloco, sala...">
+        </label>
+
+        <button type="submit" class="btn-primario">Finalizar cadastro</button>
+      </form>
+
+      <p class="pergunta">Já possui uma conta?</p>
+      <a href="login.html" class="link-destaque">Fazer login</a>
+    </section>
+  </main>
+
+  <footer>Temperos de Mel · Produtos naturais © 2026</footer>
+</body>
+</html>

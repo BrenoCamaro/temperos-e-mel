@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escanear código · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/escanear.css">
+</head>
+<body class="tela-scanner">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14" stroke-width="2.500"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+  </svg>
+
+  <main class="scanner">
+    <header class="scanner-topo">
+      <a href="principal.html" class="btn-vidro" id="voltar" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <h1>Escanear código</h1>
+      <button type="button" class="btn-vidro" id="lanterna" aria-pressed="false" aria-label="Lanterna">
+        <svg class="icone"><use href="#i-raio"/></svg>
+      </button>
+    </header>
+
+    <section class="leitura">
+      <!-- Quando houver câmera, o <video> entra dentro de .mira -->
+      <div class="mira">
+        <svg class="codigo" viewBox="0 0 130 70" aria-hidden="true" fill="#f3e3c4">
+          <rect x="0" y="0" width="6" height="70"/>
+          <rect x="10" y="0" width="3" height="70"/>
+          <rect x="17" y="0" width="7" height="70"/>
+          <rect x="28" y="0" width="3" height="70"/>
+          <rect x="35" y="0" width="5" height="70"/>
+          <rect x="44" y="0" width="3" height="70"/>
+          <rect x="51" y="0" width="8" height="70"/>
+          <rect x="63" y="0" width="3" height="70"/>
+          <rect x="70" y="0" width="5" height="70"/>
+          <rect x="79" y="0" width="3" height="70"/>
+          <rect x="86" y="0" width="7" height="70"/>
+          <rect x="97" y="0" width="3" height="70"/>
+          <rect x="104" y="0" width="5" height="70"/>
+          <rect x="113" y="0" width="3" height="70"/>
+          <rect x="120" y="0" width="10" height="70"/>
+        </svg>
+        <span class="canto se"></span>
+        <span class="canto sd"></span>
+        <span class="canto ie"></span>
+        <span class="canto id"></span>
+        <span class="linha"></span>
+      </div>
+
+      <p class="instrucao-leitura" id="resultado" role="status" aria-live="polite">
+        Aponte a câmera para o código de barras do produto
+      </p>
+
+      <button type="button" class="btn-simular" id="simular">Simular leitura de um código novo</button>
+    </section>
+
+    <button type="button" class="btn-manual">
+      <svg class="icone"><use href="#i-teclado"/></svg>
+      Digitar código manualmente
+    </button>
+  </main>
+
+  <!-- Modal: produto não cadastrado -->
+  <dialog class="aviso-codigo" id="modal-nao-cadastrado" aria-labelledby="nao-cadastrado-titulo">
+    <div class="card">
+      <span class="selo-aviso" aria-hidden="true">
+        <svg class="icone"><use href="#i-cubo"/></svg>
+      </span>
+
+      <h2 id="nao-cadastrado-titulo">Produto não cadastrado</h2>
+      <p class="aviso-texto">Esse código ainda não existe no estoque. Deseja cadastrar o produto agora?</p>
+
+      <p class="chip-codigo">
+        <svg class="icone"><use href="#i-codigo"/></svg>
+        <strong id="codigo-lido">7891234567895</strong>
+      </p>
+
+      <a href="cadastro-produto.html" class="btn-primario btn-cadastrar" id="ir-cadastro">
+        <svg class="icone"><use href="#i-mais"/></svg>Cadastrar produto
+      </a>
+      <button type="button" class="btn-secundario" id="escanear-novamente">Escanear novamente</button>
+    </div>
+  </dialog>
+
+  <script>
+    const lanterna = document.getElementById('lanterna');
+
+    // Volta para a tela de onde o usuário veio (principal ou lista de produtos)
+    document.getElementById('voltar').addEventListener('click', (e) => {
+      if (document.referrer) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+
+    lanterna.addEventListener('click', () => {
+      const ligada = lanterna.getAttribute('aria-pressed') === 'true';
+      lanterna.setAttribute('aria-pressed', String(!ligada));
+    });
+
+    // Demonstração: gera um código EAN-13 e mostra o aviso de produto não cadastrado
+    const modal = document.getElementById('modal-nao-cadastrado');
+
+    document.getElementById('simular').addEventListener('click', () => {
+      let codigo = '789';
+      for (let i = 0; i < 10; i++) codigo += Math.floor(Math.random() * 10);
+      document.getElementById('codigo-lido').textContent = codigo;
+      document.getElementById('ir-cadastro').href = 'cadastro-produto.html?codigo=' + codigo;
+      modal.showModal();
+    });
+
+    document.getElementById('escanear-novamente').addEventListener('click', () => modal.close());
+
+    // Clicar no fundo escurecido também fecha o aviso
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>

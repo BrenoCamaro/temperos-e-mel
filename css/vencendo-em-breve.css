@@ -1,0 +1,202 @@
+/* Tela "Vencendo em breve": usa base, componentes e app.css (menu, busca) */
+
+.topo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-pagina .btn-icone {
+  flex: none;
+  color: var(--mel-escuro);
+  text-decoration: none;
+}
+
+.topo-pagina h1 {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.4px;
+}
+
+.topo-pagina p {
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+/* Busca (sem ícone, como no layout) */
+.pesquisa {
+  margin-top: 16px;
+}
+
+.pesquisa .busca {
+  height: 52px;
+  padding: 0 20px;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 6px 18px rgba(180, 120, 20, .08);
+}
+
+/* Filtro por prazo */
+.filtro-prazo {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip-prazo {
+  height: 42px;
+  padding: 0 20px;
+  font: 700 14px var(--fonte);
+  color: var(--marrom);
+  background: #fff8e8;
+  border: 1px solid #f2d089;
+  border-radius: 21px;
+  cursor: pointer;
+}
+
+.chip-prazo[aria-pressed="true"] {
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd24a, #f5a800);
+  border-color: #f5a800;
+  box-shadow: 0 6px 12px rgba(214, 130, 0, .3);
+}
+
+.chip-prazo:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Grupos */
+.grupo-validade {
+  margin-top: 24px;
+}
+
+.grupo-validade[hidden] {
+  display: none;
+}
+
+.grupo-validade > h2 {
+  font-size: 18px;
+  letter-spacing: -.2px;
+}
+
+.grupo-validade.vencidos > h2 {
+  color: #a31d12;
+}
+
+.itens-validade {
+  margin-top: 12px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+/* Cartão de produto */
+.item-validade {
+  padding: 12px 14px 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--marrom);
+  text-decoration: none;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 6px 16px rgba(180, 120, 20, .09);
+}
+
+.item-validade:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+.vencidos .item-validade {
+  background: #fde0dc;
+  border: 1.5px solid #d2312b;
+  box-shadow: none;
+}
+
+.foto-validade {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.foto-validade.amarelo { background: linear-gradient(145deg, #ffe08a, #f5b52e); }
+.foto-validade.claro   { background: linear-gradient(145deg, #ffe9a6, #fdcf5f); }
+.foto-validade.ouro    { background: linear-gradient(145deg, #ffc43d, #ee9b00); }
+.foto-validade.bege    { background: linear-gradient(145deg, #ecd8b0, #d6b783); }
+.foto-validade.tan     { background: linear-gradient(145deg, #e3c59a, #c9a06a); }
+.foto-validade.palido  { background: linear-gradient(145deg, #f3ecc4, #e0d594); }
+.foto-validade.verde   { background: linear-gradient(145deg, #cfe5a0, #a9c96f); }
+.foto-validade.musgo   { background: linear-gradient(145deg, #c2dcab, #94b877); }
+.foto-validade.suave   { background: linear-gradient(145deg, #dcebc6, #bcd6a0); }
+
+.info-validade {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-validade strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.info-validade span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #5c4a33;
+}
+
+.vencidos .info-validade .data-validade {
+  color: #a31d12;
+}
+
+/* Selos de prazo */
+.prazo {
+  flex: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 14px;
+}
+
+.prazo-urgente  { color: #b3261e; background: #f9d0cb; }
+.prazo-atencao  { color: #7a5200; background: #fbe3a6; }
+.prazo-tranquilo { color: #7a5200; background: #fdeebd; }
+
+.prazo-vencido {
+  width: 104px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  color: #fff;
+  background: #b3261e;
+  border-radius: 14px;
+}
+
+.vazio {
+  margin-top: 32px;
+  font-size: 15px;
+  text-align: center;
+  color: #5c4a33;
+}
+
+.vazio[hidden] {
+  display: none;
+}
+
+/* Item ativo do menu fica com fundo, como no layout */
+.menu-item.ativo {
+  margin: -2px 0 -2px;
+  padding: 8px 2px 6px;
+  background: #fde4a8;
+  border-radius: 18px;
+}

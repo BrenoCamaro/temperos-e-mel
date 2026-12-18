@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todos os produtos · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/produtos.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></symbol>
+    <symbol id="i-grade" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-cadastrar" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+
+    <!-- Garrafa de óleo (ilustração provisória até haver fotos reais) -->
+    <symbol id="garrafa" viewBox="0 0 100 130">
+      <defs>
+        <linearGradient id="oleo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4d03a"/>
+          <stop offset="1" stop-color="#d9a80f"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="4" width="20" height="16" rx="4" fill="#c58a4a"/>
+      <path d="M42 20h16v20c0 8 22 14 22 40v32a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12V80c0-26 22-32 22-40V20z" fill="#e9eed0" fill-opacity=".75" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M24 82c0-14 8-20 18-26h16c10 6 18 12 18 26v28a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V82z" fill="url(#oleo)"/>
+      <ellipse cx="36" cy="88" rx="4" ry="12" fill="#fff" fill-opacity=".35"/>
+    </symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Todos os produtos</h1>
+        <p>128 produtos cadastrados</p>
+      </div>
+    </header>
+
+    <div class="ferramentas">
+      <label class="busca">
+        <svg class="icone"><use href="#i-busca"/></svg>
+        <input type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+      </label>
+      <button type="button" class="btn-filtro" aria-label="Filtrar">
+        <svg class="icone"><use href="#i-filtro"/></svg>
+      </button>
+      <button type="button" class="btn-visao" data-visao="grade" aria-pressed="true" aria-label="Ver em grade">
+        <svg class="icone"><use href="#i-grade"/></svg>
+      </button>
+      <button type="button" class="btn-visao" data-visao="lista" aria-pressed="false" aria-label="Ver em lista">
+        <svg class="icone"><use href="#i-lista"/></svg>
+      </button>
+    </div>
+
+    <ul class="grade-produtos" id="produtos">
+      <li class="cartao">
+        <div class="foto amarelo">
+          <svg class="garrafa" aria-hidden="true"><use href="#garrafa"/></svg>
+          <span class="status status-ok">Em estoque</span>
+        </div>
+        <h2><a href="detalhe-produto.html" class="cartao-link">Óleo de Coco Extra Virgem 500ml</a></h2>
+        <p class="lote">Lote 0425 · 12 un.</p>
+        <p class="preco">R$ 36,90</p>
+      </li>
+
+      <li class="cartao">
+        <div class="foto verde">
+          <svg class="garrafa" aria-hidden="true"><use href="#garrafa"/></svg>
+          <span class="status status-baixo">Estoque baixo</span>
+        </div>
+        <h2><a href="detalhe-produto.html" class="cartao-link">Óleo de Abacate Prensado a Frio</a></h2>
+        <p class="lote">Lote 0312 · 8 un.</p>
+        <p class="preco">R$ 42,90</p>
+      </li>
+
+      <li class="cartao">
+        <div class="foto amarelo">
+          <svg class="garrafa" aria-hidden="true"><use href="#garrafa"/></svg>
+          <span class="status status-ok">Em estoque</span>
+        </div>
+        <h2><a href="detalhe-produto.html" class="cartao-link">Óleo de Linhaça Dourado 250ml</a></h2>
+        <p class="lote">Lote 0510 · 15 un.</p>
+        <p class="preco">R$ 29,90</p>
+      </li>
+
+      <li class="cartao">
+        <div class="foto claro">
+          <svg class="garrafa" aria-hidden="true"><use href="#garrafa"/></svg>
+          <span class="status status-zero">Sem estoque</span>
+        </div>
+        <h2><a href="detalhe-produto.html" class="cartao-link">Óleo de Girassol Prensado 500ml</a></h2>
+        <p class="lote">Lote 0601 · 0 un.</p>
+        <p class="preco">R$ 24,90</p>
+      </li>
+    </ul>
+  </main>
+
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="principal.html" class="menu-item">
+      <svg class="icone"><use href="#i-inicio"/></svg>Início
+    </a>
+    <a href="cadastro-produto.html" class="menu-item">
+      <svg class="icone"><use href="#i-cadastrar"/></svg>Cadastrar<br>produto
+    </a>
+    <a href="escanear.html" class="menu-scan" aria-label="Escanear produto">
+      <svg class="icone"><use href="#i-scan"/></svg>
+    </a>
+    <a href="sem-estoque.html" class="menu-item">
+      <svg class="icone"><use href="#i-alerta"/></svg>Sem estoque
+    </a>
+    <a href="vencendo-em-breve.html" class="menu-item">
+      <svg class="icone"><use href="#i-calendario"/></svg>Vencendo<br>em breve
+    </a>
+  </nav>
+
+  <script>
+    // Alterna entre a visão em grade e em lista
+    const lista = document.getElementById('produtos');
+    const botoes = document.querySelectorAll('[data-visao]');
+
+    botoes.forEach((botao) => {
+      botao.addEventListener('click', () => {
+        lista.classList.toggle('modo-lista', botao.dataset.visao === 'lista');
+        botoes.forEach((b) => b.setAttribute('aria-pressed', b === botao));
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar produto · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/cadastro-produto.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12zM7.500 8h.01"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-caminhao" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.500"/><circle cx="17" cy="18" r="1.500"/></symbol>
+    <symbol id="i-leitura" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol>
+    <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10l2-8H6.500"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Cadastrar produto</h1>
+        <p>Preencha os dados do novo item</p>
+      </div>
+    </header>
+
+    <form action="produtos.html" method="get">
+
+      <!-- Informações básicas -->
+      <section class="secao">
+        <h2>Informações básicas</h2>
+
+        <label class="linha-foto">
+          <span class="foto-caixa">Foto do produto</span>
+          <span>
+            <strong>Foto do produto</strong>
+            <span>Arraste uma imagem ou toque para adicionar.</span>
+          </span>
+          <input type="file" name="foto" accept="image/*">
+        </label>
+
+        <label class="campo campo-largo" style="margin-top:14px">
+          <span class="rotulo"><svg><use href="#i-etiqueta"/></svg>Nome do produto <span class="obrigatorio">*</span></span>
+          <input type="text" name="nome" placeholder="Ex.: Mel puro 500 g" required>
+        </label>
+
+        <div class="grade-campos">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-sacola"/></svg>Marca</span>
+            <input type="text" name="marca" placeholder="Ex.: Temperos de Mel">
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-caminhao"/></svg>Fornecedor</span>
+            <input type="text" name="fornecedor" placeholder="Nome do fornecedor">
+          </label>
+        </div>
+
+        <span class="subrotulo" id="rotulo-categoria">Categoria <span class="obrigatorio">*</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="rotulo-categoria">
+          <label class="chip"><input type="radio" name="categoria" value="oleos" required>Óleos</label>
+          <label class="chip"><input type="radio" name="categoria" value="capsulas">Cápsulas</label>
+          <label class="chip"><input type="radio" name="categoria" value="acucar">Açúcar</label>
+          <label class="chip"><input type="radio" name="categoria" value="adocantes">Adoçantes</label>
+          <label class="chip"><input type="radio" name="categoria" value="mel" checked>Mel e derivados</label>
+          <label class="chip"><input type="radio" name="categoria" value="granel">Granel</label>
+          <label class="chip"><input type="radio" name="categoria" value="temperos">Temperos</label>
+          <label class="chip"><input type="radio" name="categoria" value="outros">Outros</label>
+        </div>
+      </section>
+
+      <!-- Código de barras -->
+      <section class="secao">
+        <h2>Código de barras</h2>
+        <div class="campo campo-largo campo-codigo">
+          <label class="corpo">
+            <span class="rotulo"><svg><use href="#i-leitura"/></svg>Código (EAN)</span>
+            <input type="text" name="ean" id="ean" placeholder="Digite os 13 números" inputmode="numeric" maxlength="13">
+          </label>
+          <a href="escanear.html" class="btn-lapis" aria-label="Ler o código de barras com a câmera">
+            <svg class="icone"><use href="#i-lapis"/></svg>
+          </a>
+        </div>
+        <p class="dica">Digite o código ou toque no ícone do lápis: o app lê o código de barras e preenche os dados automaticamente.</p>
+      </section>
+
+      <!-- Estoque -->
+      <section class="secao">
+        <h2>Estoque</h2>
+        <span class="subrotulo" id="rotulo-formato" style="margin-top:0">Tipo de produto / Formato <span class="obrigatorio">*</span></span>
+        <div class="segmentos" role="radiogroup" aria-labelledby="rotulo-formato">
+          <label class="segmento"><input type="radio" name="formato" value="unidade" checked><svg class="icone"><use href="#i-etiqueta"/></svg>Unidade (un.)</label>
+          <label class="segmento"><input type="radio" name="formato" value="caixa"><svg class="icone"><use href="#i-cubo"/></svg>Caixa (cx.)</label>
+          <label class="segmento"><input type="radio" name="formato" value="granel"><svg class="icone"><use href="#i-balanca"/></svg>A granel (kg)</label>
+        </div>
+
+        <div class="grade-campos" id="campos-estoque">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-cubo"/></svg><span id="rotulo-quantidade">Quantidade</span> <span class="obrigatorio">*</span></span>
+            <input type="number" name="quantidade" id="quantidade" placeholder="0" min="0" step="1" inputmode="numeric" required>
+          </label>
+          <!-- Só aparece quando o formato é "Caixa" -->
+          <label class="campo" id="campo-unidades" hidden>
+            <span class="rotulo"><svg><use href="#i-hash"/></svg>Unidades por caixa <span class="obrigatorio">*</span></span>
+            <input type="number" name="unidades_por_caixa" id="unidades" value="12" min="1" step="1" inputmode="numeric" required disabled>
+          </label>
+          <!-- Só aparece quando o formato é "A granel" -->
+          <label class="campo com-seta" id="campo-medida" hidden>
+            <span class="rotulo"><svg><use href="#i-hash"/></svg>Unidade <span class="obrigatorio">*</span></span>
+            <select name="unidade_medida" id="medida" required disabled>
+              <option value="kg" selected>kg</option>
+              <option value="g">g</option>
+              <option value="l">L</option>
+              <option value="ml">mL</option>
+            </select>
+            <svg class="icone icone-seta"><use href="#i-chevron"/></svg>
+          </label>
+          <label class="campo" id="campo-local">
+            <span class="rotulo"><svg><use href="#i-pin"/></svg>Local</span>
+            <input type="text" name="local" placeholder="Ex.: Prateleira A2">
+          </label>
+        </div>
+      </section>
+
+      <!-- Preços -->
+      <section class="secao">
+        <h2>Preços</h2>
+        <label class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-carrinho"/></svg>Preço de venda</span>
+          <input type="text" name="preco" placeholder="R$ 0,00" inputmode="decimal">
+        </label>
+      </section>
+
+      <!-- Lote e validade -->
+      <section class="secao">
+        <h2>Lote e validade</h2>
+        <div class="grade-campos">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-hash"/></svg>Lote</span>
+            <input type="text" name="lote" placeholder="Ex.: L0425">
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-calendario"/></svg>Fabricação</span>
+            <input type="text" name="fabricacao" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10">
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-calendario"/></svg>Validade <span class="obrigatorio">*</span></span>
+            <input type="text" name="validade" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" required>
+          </label>
+          <label class="campo com-seta">
+            <span class="rotulo"><svg><use href="#i-sino"/></svg>Avisar antes</span>
+            <select name="aviso">
+              <option value="7" selected>7 dias</option>
+              <option value="15">15 dias</option>
+              <option value="30">30 dias</option>
+              <option value="60">60 dias</option>
+            </select>
+            <svg class="icone icone-seta"><use href="#i-chevron"/></svg>
+          </label>
+        </div>
+      </section>
+
+      <!-- Observações -->
+      <section class="secao">
+        <h2>Observações</h2>
+        <label class="campo campo-largo">
+          <span class="rotulo"><svg><use href="#i-doc"/></svg>Descrição</span>
+          <textarea name="descricao" placeholder="Ingredientes, armazenamento, notas internas..."></textarea>
+        </label>
+      </section>
+
+      <div class="barra-acoes">
+        <a href="principal.html" class="btn-cancelar">Cancelar</a>
+        <button type="submit" class="btn-primario btn-salvar">Salvar produto</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Muda os campos de estoque conforme o formato do produto
+    const formatos = {
+      unidade: { rotulo: 'Quantidade',           caixa: false, granel: false, passo: '1'   },
+      caixa:   { rotulo: 'Quantidade por caixa', caixa: true,  granel: false, passo: '1'   },
+      granel:  { rotulo: 'Quantidade',           caixa: false, granel: true,  passo: 'any' }
+    };
+
+    const rotuloQuantidade = document.getElementById('rotulo-quantidade');
+    const quantidade = document.getElementById('quantidade');
+    const campoUnidades = document.getElementById('campo-unidades');
+    const unidades = document.getElementById('unidades');
+    const campoMedida = document.getElementById('campo-medida');
+    const medida = document.getElementById('medida');
+    const campoLocal = document.getElementById('campo-local');
+
+    function aplicarFormato(nome) {
+      const f = formatos[nome];
+      rotuloQuantidade.textContent = f.rotulo;
+      quantidade.step = f.passo;
+      quantidade.inputMode = f.granel ? 'decimal' : 'numeric';
+
+      campoUnidades.hidden = !f.caixa;
+      unidades.disabled = !f.caixa;
+
+      campoMedida.hidden = !f.granel;
+      medida.disabled = !f.granel;
+
+      // Em Caixa e A granel há um campo extra ao lado da quantidade,
+      // então o Local passa para uma linha própria
+      campoLocal.classList.toggle('campo-largo', f.caixa || f.granel);
+    }
+
+    document.querySelectorAll('input[name="formato"]').forEach((radio) => {
+      radio.addEventListener('change', () => aplicarFormato(radio.value));
+    });
+    aplicarFormato(document.querySelector('input[name="formato"]:checked').value);
+
+    // Se a tela foi aberta a partir do leitor, preenche o código lido (?codigo=...)
+    const codigo = new URLSearchParams(location.search).get('codigo');
+    if (codigo) document.getElementById('ean').value = codigo.slice(0, 13);
+  </script>
+</body>
+</html>

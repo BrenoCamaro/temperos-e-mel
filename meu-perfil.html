@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil · Temperos de Mel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/meu-perfil.css">
+</head>
+<body class="tela-app">
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5M13 14h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10v4M12 17v3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21V9l7-4v16M10 21h11V11l-5-2v12M6 12h1M6 16h1M14 14h1M14 17h1"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+  </svg>
+
+  <main class="app">
+    <header class="topo-pagina">
+      <a href="principal.html" class="btn-icone" id="voltar" aria-label="Voltar">
+        <svg class="icone"><use href="#i-voltar"/></svg>
+      </a>
+      <div>
+        <h1>Meu perfil</h1>
+        <p>Seus dados pessoais e de endereço</p>
+      </div>
+    </header>
+
+    <section class="cartao-usuario" aria-label="Usuário">
+      <span class="avatar-usuario" aria-hidden="true"><svg class="icone"><use href="#i-user"/></svg></span>
+      <div>
+        <h2 id="nome-topo">Kênia</h2>
+        <p>Temperos de Mel · Produtos naturais</p>
+      </div>
+    </section>
+
+    <form class="form-perfil" id="form-perfil" action="principal.html" method="get">
+
+      <section class="secao-perfil" aria-labelledby="titulo-pessoais">
+        <h2 id="titulo-pessoais">Informações pessoais</h2>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-user"/></svg>Nome completo</span>
+          <input type="text" name="nome" id="nome" value="Kênia" placeholder="Digite seu nome completo" autocomplete="name" required>
+        </label>
+
+        <div class="grade-perfil">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-card"/></svg>CPF</span>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-phone"/></svg>Telefone</span>
+            <input type="tel" name="telefone" id="telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15" required>
+          </label>
+        </div>
+
+        <!-- O status é definido pela administração: só leitura -->
+        <div class="campo">
+          <span class="rotulo"><svg><use href="#i-status"/></svg>Status do usuário</span>
+          <span class="valor-campo">Ativo</span>
+        </div>
+      </section>
+
+      <section class="secao-perfil" aria-labelledby="titulo-endereco">
+        <h2 id="titulo-endereco">Endereço</h2>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-pin"/></svg>CEP</span>
+          <input type="text" name="cep" id="cep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" required>
+        </label>
+
+        <label class="campo">
+          <span class="rotulo"><svg><use href="#i-road"/></svg>Endereço</span>
+          <input type="text" name="endereco" placeholder="Rua, avenida, logradouro" autocomplete="address-line1" required>
+        </label>
+
+        <div class="grade-perfil numero-complemento">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-home"/></svg>Número</span>
+            <input type="text" name="numero" placeholder="Nº" inputmode="numeric" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-plus"/></svg>Complemento</span>
+            <input type="text" name="complemento" placeholder="Apto, bloco, sala">
+          </label>
+        </div>
+
+        <div class="grade-perfil cidade-estado">
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-city"/></svg>Cidade</span>
+            <input type="text" name="cidade" placeholder="Cidade" autocomplete="address-level2" required>
+          </label>
+          <label class="campo">
+            <span class="rotulo"><svg><use href="#i-map"/></svg>Estado</span>
+            <select name="estado" autocomplete="address-level1" required>
+              <option value="" selected disabled>UF</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <div class="barra-acoes">
+        <button type="submit" class="btn-primario btn-salvar">Salvar</button>
+        <a href="principal.html" class="btn-cancelar" id="cancelar">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Volta para a tela de onde o usuário veio
+    document.querySelectorAll('#voltar, #cancelar').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (document.referrer) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    });
+
+    // O nome no topo acompanha o campo "Nome completo"
+    const nome = document.getElementById('nome');
+    const nomeTopo = document.getElementById('nome-topo');
+    nome.addEventListener('input', () => {
+      nomeTopo.textContent = nome.value.trim() || 'Usuário';
+    });
+
+    // Máscaras
+    const soDigitos = (t) => t.replace(/\D/g, '');
+
+    document.getElementById('cpf').addEventListener('input', (e) => {
+      const d = soDigitos(e.target.value).slice(0, 11);
+      e.target.value = d
+        .replace(/^(\d{3})(\d)/, '$1.$2')
+        .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/\.(\d{3})(\d)/, '.$1-$2');
+    });
+
+    document.getElementById('telefone').addEventListener('input', (e) => {
+      const d = soDigitos(e.target.value).slice(0, 11);
+      e.target.value = d
+        .replace(/^(\d{2})(\d)/, '($1) $2')
+        .replace(d.length > 10 ? /(\d{5})(\d)/ : /(\d{4})(\d)/, '$1-$2');
+    });
+
+    document.getElementById('cep').addEventListener('input', (e) => {
+      const d = soDigitos(e.target.value).slice(0, 8);
+      e.target.value = d.replace(/^(\d{5})(\d)/, '$1-$2');
+    });
+  </script>
+</body>
+</html>

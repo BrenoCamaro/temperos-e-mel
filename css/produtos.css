@@ -1,0 +1,152 @@
+.topo-pagina {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-pagina .btn-icone {
+  flex: none;
+  text-decoration: none;
+}
+
+.topo-pagina h1 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+
+.topo-pagina p {
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+.ferramentas {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.ferramentas .btn-icone,
+.ferramentas .btn-filtro {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+}
+
+.ferramentas .busca {
+  height: 44px;
+  border-radius: 16px;
+}
+
+.btn-visao {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--marrom);
+  background: #fffaf0;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(180, 120, 20, .1);
+  cursor: pointer;
+}
+
+.btn-visao[aria-pressed="true"] {
+  background: #fdd77a;
+  box-shadow: inset 0 0 0 1px #f0b92e;
+}
+
+.grade-produtos {
+  margin-top: 18px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cartao {
+  padding: 12px 12px 16px;
+  background: #fffaf0;
+  border-radius: 24px;
+  box-shadow: 0 6px 16px rgba(180, 120, 20, .09);
+}
+
+/* Troque o conteúdo de .foto por <img src="..." alt="..."> quando tiver as fotos */
+.foto {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.foto.amarelo { background: linear-gradient(145deg, #ffd85a, #fdb92e); }
+.foto.verde   { background: linear-gradient(145deg, #d9e0a8, #c4d18c); }
+.foto.claro   { background: linear-gradient(145deg, #ffe58f, #fcd35e); }
+
+.foto .garrafa {
+  width: 56%;
+  height: auto;
+  filter: drop-shadow(0 8px 8px rgba(120, 70, 0, .2));
+}
+
+.foto .status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.cartao h2 {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -.2px;
+}
+
+.lote {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+.preco {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Visão em lista */
+.grade-produtos.modo-lista {
+  grid-template-columns: 1fr;
+}
+
+.modo-lista .cartao {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  grid-template-areas:
+    "foto nome"
+    "foto lote"
+    "foto preco";
+  column-gap: 14px;
+  align-content: center;
+  padding: 10px;
+}
+
+.modo-lista .foto {
+  grid-area: foto;
+  border-radius: 14px;
+}
+
+.modo-lista .foto .status {
+  top: 5px;
+  left: 5px;
+  padding: 3px 7px;
+  font-size: 10px;
+}
+
+.modo-lista h2 { grid-area: nome; margin-top: 0; align-self: end; }
+.modo-lista .lote { grid-area: lote; }
+.modo-lista .preco { grid-area: preco; align-self: start; }
