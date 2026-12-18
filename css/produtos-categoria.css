@@ -1,4 +1,5 @@
-/* Tela "Produtos da categoria": usa base, componentes e app.css (menu, .btn-icone, .icone) */
+/* Tela "Produtos da categoria": uma só página para todas as categorias (produtos-categoria.html?categoria=...).
+   Usa base, componentes e app.css (menu e .status) */
 
 .tela-app {
   background: linear-gradient(#ffe39a 0, #fff1d2 280px, #fff4de 520px);
@@ -19,29 +20,28 @@
 }
 
 .topo-pagina h1 {
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.15;
-  letter-spacing: -.3px;
+  letter-spacing: -.5px;
 }
 
 .topo-pagina p {
-  margin-top: 2px;
   font-size: 13px;
-  color: #6b5a45;
+  color: #5c4a33;
 }
 
 /* Grade de produtos */
 .grade-categoria {
-  margin-top: 20px;
+  margin-top: 18px;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
-.cartao-categoria {
+.cartao-produto {
   height: 100%;
-  padding: 16px 16px 18px;
+  padding: 12px 12px 16px;
   display: flex;
   flex-direction: column;
   color: var(--marrom);
@@ -51,12 +51,14 @@
   box-shadow: 0 6px 18px rgba(180, 120, 20, .1);
 }
 
-.cartao-categoria:focus-visible {
+.cartao-produto:focus-visible {
   outline: 3px solid var(--destaque);
   outline-offset: 3px;
 }
 
-.foto-categoria {
+/* Troque o conteúdo de .foto por <img src="..." alt="..."> quando tiver as fotos */
+.foto {
+  position: relative;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -64,46 +66,87 @@
   border-radius: 20px;
 }
 
-.foto-categoria.laranja { background: linear-gradient(145deg, #eeab4a, #d98a2b); }
-.foto-categoria.amarelo { background: linear-gradient(145deg, #ffd85a, #fdb92e); }
-.foto-categoria.verde   { background: linear-gradient(145deg, #d9e0a8, #c4d18c); }
-.foto-categoria.ouro    { background: linear-gradient(145deg, #f7d453, #e6ae2c); }
-.foto-categoria.claro   { background: linear-gradient(145deg, #fff0b0, #fce38a); }
+.foto.amarelo { background: linear-gradient(145deg, #ffd85a, #fdb92e); }
+.foto.verde   { background: linear-gradient(145deg, #d9e0a8, #c4d18c); }
+.foto.dourado { background: linear-gradient(145deg, #f6d052, #e2a93a); }
+.foto.claro   { background: linear-gradient(145deg, #ffeaa0, #fcd978); }
+.foto.ambar   { background: linear-gradient(145deg, #ffd04a, #f2a20c); }
+.foto.bege    { background: linear-gradient(145deg, #f0dcb4, #dcbb86); }
+.foto.menta   { background: linear-gradient(145deg, #dcebc6, #bcd6a0); }
+.foto.rosa    { background: linear-gradient(145deg, #f8cfc0, #e8a592); }
 
-.foto-categoria .figura {
-  width: 56%;
+.foto .ilustracao {
+  width: 50%;
   height: auto;
   filter: drop-shadow(0 8px 8px rgba(120, 70, 0, .2));
 }
 
-.cartao-categoria h2 {
-  margin-top: 14px;
+.foto .status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.cartao-produto h2 {
+  margin-top: 12px;
   font-size: 16px;
   line-height: 1.25;
   letter-spacing: -.2px;
 }
 
-.cartao-categoria .estoque {
-  margin-top: 4px;
-  font-size: 13px;
+.estoque {
+  margin-top: 6px;
+  font-size: 13.5px;
   color: #5c4a33;
 }
 
-.cartao-categoria .preco {
+.preco {
   margin-top: auto;
-  padding-top: 14px;
-  font-size: 16px;
+  padding-top: 10px;
+  font-size: 18px;
   font-weight: 800;
 }
 
-/* Categoria sem produtos */
-.vazio {
-  margin-top: 40px;
-  font-size: 15px;
-  text-align: center;
+.preco small {
+  font-size: 12px;
+  font-weight: 700;
   color: #5c4a33;
 }
 
-.vazio[hidden] {
-  display: none;
+/* Categoria sem produtos ou não encontrada */
+.vazio-categoria {
+  margin-top: 28px;
+  padding: 28px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 6px 18px rgba(180, 120, 20, .1);
+}
+
+.vazio-categoria h2 {
+  font-size: 18px;
+}
+
+.vazio-categoria p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5c4a33;
+}
+
+.vazio-categoria .btn-primario {
+  height: 50px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 16px;
+}
+
+.produto-info strong,
+.produto-info span {
+  color: #000000;
 }

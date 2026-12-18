@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Categoria · Temperos de Mel</title>
+  <title>Produtos da categoria · Temperos de Mel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
     <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
     <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
 
-    <!-- Garrafa de óleo (ilustração provisória até haver fotos reais) -->
+    <!-- Ilustrações provisórias até haver fotos reais -->
     <symbol id="garrafa" viewBox="0 0 100 130">
       <defs>
         <linearGradient id="oleo" x1="0" y1="0" x2="0" y2="1">
@@ -36,13 +36,43 @@
       <ellipse cx="36" cy="88" rx="4" ry="12" fill="#fff" fill-opacity=".35"/>
     </symbol>
 
-    <!-- Pacote kraft (ilustração provisória para cafés, sementes etc.) -->
-    <symbol id="pacote" viewBox="0 0 100 130">
-      <path d="M24 16h52l4 98a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6l4-98z" fill="#d6b484"/>
-      <rect x="24" y="10" width="52" height="12" rx="3" fill="#c39a63"/>
-      <path d="M30 22h4v94h-4z" fill="#fff" fill-opacity=".18"/>
-      <rect x="30" y="52" width="40" height="38" rx="5" fill="#fffaf0"/>
-      <path d="M37 66h26M40 75h20" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+    <symbol id="pote-mel" viewBox="0 0 100 130">
+      <defs>
+        <linearGradient id="mel-liquido" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7b820"/>
+          <stop offset="1" stop-color="#d98306"/>
+        </linearGradient>
+      </defs>
+      <rect x="22" y="6" width="56" height="16" rx="5" fill="#c58a4a"/>
+      <rect x="27" y="22" width="46" height="8" rx="3" fill="#a8702f"/>
+      <rect x="14" y="30" width="72" height="92" rx="20" fill="#fdf1cf" fill-opacity=".75" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <rect x="20" y="48" width="60" height="68" rx="15" fill="url(#mel-liquido)"/>
+      <rect x="32" y="68" width="36" height="28" rx="7" fill="#fff" fill-opacity=".85"/>
+      <path d="M50 74l7 4v8l-7 4-7-4v-8z" fill="none" stroke="#d98306" stroke-width="2.500" stroke-linejoin="round"/>
+      <ellipse cx="28" cy="70" rx="3.500" ry="12" fill="#fff" fill-opacity=".35"/>
+    </symbol>
+
+    <symbol id="gotejador" viewBox="0 0 100 130">
+      <defs>
+        <linearGradient id="adocante-liquido" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a6cf52"/>
+          <stop offset="1" stop-color="#7ca52f"/>
+        </linearGradient>
+      </defs>
+      <rect x="41" y="2" width="18" height="26" rx="9" fill="#6b4a2a"/>
+      <rect x="34" y="26" width="32" height="10" rx="3" fill="#c58a4a"/>
+      <path d="M38 36h24v10c0 6 18 10 18 30v32a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12V76c0-20 18-24 18-30V36z" fill="#eef4dc" fill-opacity=".8" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M25 84c0-10 6-14 12-18h26c6 4 12 8 12 18v22a8 8 0 0 1-8 8H33a8 8 0 0 1-8-8V84z" fill="url(#adocante-liquido)"/>
+      <rect x="35" y="86" width="30" height="20" rx="5" fill="#fff" fill-opacity=".85"/>
+      <path d="M50 90v12M50 96c0-3 2.500-4.500 6-4.500 0 3-2.500 4.500-6 4.500zM50 98c0-2.500-2-4-5-4 0 2.500 2 4 5 4z" fill="none" stroke="#7ca52f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="saco" viewBox="0 0 100 130">
+      <path d="M32 12c6 7 30 7 36 0l-3 22c11 10 20 26 18 52-2 24-8 38-30 38H47C25 124 17 110 15 86c-2-26 7-42 20-52z" fill="#e8cb92"/>
+      <path d="M32 12c6 7 30 7 36 0" fill="none" stroke="#b98a4a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 34c9 6 19 6 28 0" fill="none" stroke="#b98a4a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="29" y="60" width="42" height="36" rx="8" fill="#fff" fill-opacity=".85"/>
+      <path d="M50 92V68M50 68c-3 0-5-2-5-5 3 0 5 2 5 5zM50 68c3 0 5-2 5-5-3 0-5 2-5 5zM50 77c-3 0-5-2-5-5 3 0 5 2 5 5zM50 77c3 0 5-2 5-5-3 0-5 2-5 5z" fill="none" stroke="#b98a4a" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </svg>
 
@@ -52,15 +82,13 @@
         <svg class="icone"><use href="#i-voltar"/></svg>
       </a>
       <div>
-        <h1 id="titulo">Óleos</h1>
-        <p id="resumo">Produtos da categoria · 4 itens</p>
+        <h1 id="titulo">Categoria</h1>
+        <p id="resumo">Produtos da categoria</p>
       </div>
     </header>
 
-    <!-- Os cartões são montados pelo script a partir da lista de produtos -->
-    <ul class="grade-categoria" id="produtos"></ul>
-
-    <p class="vazio" id="vazio" role="status" hidden>Nenhum produto nesta categoria ainda.</p>
+    <!-- Os cartões são montados pelo script a partir da lista de produtos da categoria -->
+    <div id="conteudo"></div>
   </main>
 
   <nav class="menu" aria-label="Navegação principal">
@@ -82,62 +110,124 @@
   </nav>
 
   <script>
-    // A categoria vem do endereço: produtos-categoria.html?categoria=oleos
-    const nomes = {
-      oleos: 'Óleos', capsulas: 'Cápsulas', acucar: 'Açúcar', adocantes: 'Adoçantes',
-      mel: 'Mel', granel: 'Granel', temperos: 'Temperos', chas: 'Chás',
-      farinhas: 'Farinhas', graos: 'Grãos', castanhas: 'Castanhas', sementes: 'Sementes',
-      'frutas-secas': 'Frutas secas', geleias: 'Geleias', cafes: 'Cafés', ervas: 'Ervas',
-      floral: 'Floral', cosmeticos: 'Cosméticos', sabonetes: 'Sabonetes'
+    // Produtos de exemplo por categoria (a chave é o valor de ?categoria=... na URL).
+    // un: unidade do estoque (padrão "un."); porUn: sufixo do preço (ex.: "kg" para granel).
+    // Com back-end, troque por uma chamada à API filtrando pela categoria.
+    const categorias = {
+      oleos: {
+        titulo: 'Óleos', ilustracao: 'garrafa',
+        produtos: [
+          { nome: 'Óleo de Coco Extra Virgem 500ml', estoque: 15, preco: 38.9, cor: 'amarelo' },
+          { nome: 'Óleo de Abacate Prensado a Frio', estoque: 8,  preco: 42.0, cor: 'verde' },
+          { nome: 'Óleo de Linhaça Dourado 250ml',   estoque: 12, preco: 29.9, cor: 'dourado' },
+          { nome: 'Óleo de Girassol Prensado 500ml', estoque: 20, preco: 24.9, cor: 'claro' }
+        ]
+      },
+      adocantes: {
+        titulo: 'Adoçantes', ilustracao: 'gotejador',
+        produtos: [
+          { nome: 'Adoçante de Stevia 100 ml', estoque: 0,  preco: 12.9, cor: 'menta' },
+          { nome: 'Xilitol Natural 300 g',     estoque: 18, preco: 24.9, cor: 'verde' },
+          { nome: 'Eritritol 500 g',           estoque: 9,  preco: 32.9, cor: 'claro' },
+          { nome: 'Açúcar de Coco 500 g',      estoque: 9,  preco: 21.9, cor: 'bege' },
+          { nome: 'Açúcar Demerara 1 kg',      estoque: 0,  preco: 14.9, cor: 'dourado' }
+        ]
+      },
+      mel: {
+        titulo: 'Mel', ilustracao: 'pote-mel',
+        produtos: [
+          { nome: 'Mel de Laranjeira 300 g',  estoque: 0,  preco: 28.9, cor: 'ambar' },
+          { nome: 'Mel de Eucalipto 500 g',   estoque: 8,  preco: 34.9, cor: 'amarelo' },
+          { nome: 'Mel Silvestre 400 g',      estoque: 4,  preco: 31.5, cor: 'claro' },
+          { nome: 'Mel com Própolis 250 g',   estoque: 15, preco: 26.9, cor: 'dourado' },
+          { nome: 'Mel de Assa-peixe 500 g',  estoque: 10, preco: 39.9, cor: 'ambar' }
+        ]
+      },
+      granel: {
+        titulo: 'Granel', ilustracao: 'saco',
+        produtos: [
+          { nome: 'Granola Vegana',        estoque: 4.5,  un: 'kg', preco: 38.0, porUn: 'kg', cor: 'bege' },
+          { nome: 'Castanha de Caju',      estoque: 3.2,  un: 'kg', preco: 89.9, porUn: 'kg', cor: 'rosa' },
+          { nome: 'Amêndoas Laminadas',    estoque: 2.8,  un: 'kg', preco: 96.0, porUn: 'kg', cor: 'dourado' },
+          { nome: 'Aveia em Flocos',       estoque: 10,   un: 'kg', preco: 14.5, porUn: 'kg', cor: 'claro' },
+          { nome: 'Sementes de Chia',      estoque: 5.5,  un: 'kg', preco: 42.0, porUn: 'kg', cor: 'verde' }
+        ]
+      },
+      sementes: {
+        titulo: 'Sementes', ilustracao: 'saco',
+        produtos: [
+          {nome: 'Semente de Abóbora descascada 250g',   estoque: 14, preco: 24.5, cor: 'verde'},
+          {nome: 'Semente de Chia Integral 500g',   estoque: 22, preco: 24.5, cor: 'verde'},
+          {nome: 'Semente de Girassol descascada 500g',   estoque: 19, preco: 15.9, cor: 'ouro'},
+          {nome: 'Gergelim Integral Mix 300g',   estoque: 30, preco: 13.2, cor: 'claro'}
+        ]
+        
+      },
+      cafes: { 
+        titulo: 'Cafés', ilustracao: 'saco', 
+        produtos: [
+          {nome: 'Café Arábica Gourmet 500g', estoque: 18, preco: 34.9, cor: 'laranja'},
+          {nome: 'Café Tradicional Moído 500g', estoque: 25, preco: 22.5, cor: 'verde'},
+          {nome: 'Café Orgânico Especial 250g',     estoque: 12, preco: 28.9, cor: 'ouro'},
+          {nome: 'Café Espresso em Grãos 1kg',      estoque: 10, preco: 64.9, cor: 'claro',},
+        ] 
+      },
+      // Outras categorias do app (ainda sem produtos de exemplo)
+      chas:      { titulo: 'Chás',      ilustracao: 'saco',     produtos: [] },
+      farinhas:  { titulo: 'Farinhas',  ilustracao: 'saco',     produtos: [] },
+      graos:     { titulo: 'Grãos',     ilustracao: 'saco',     produtos: [] },
+      castanhas: { titulo: 'Castanhas', ilustracao: 'saco',     produtos: [] },
+      capsulas:  { titulo: 'Cápsulas',  ilustracao: 'saco', produtos: [] }
     };
 
-    // Produtos de exemplo. Com back-end, troque por dados da API.
-    // figura (ilustração): garrafa | pacote
-    // cor (fundo da foto): laranja | amarelo | verde | ouro | claro
-    const produtos = [
-      // Óleos
-      { categoria: 'oleos', nome: 'Óleo de Coco Extra Virgem 500ml', estoque: 15, preco: 38.9, cor: 'amarelo', figura: 'garrafa' },
-      { categoria: 'oleos', nome: 'Óleo de Abacate Prensado a Frio', estoque: 8,  preco: 42.0, cor: 'verde',   figura: 'garrafa' },
-      { categoria: 'oleos', nome: 'Óleo de Linhaça Dourada 250ml',   estoque: 12, preco: 29.5, cor: 'ouro',    figura: 'garrafa' },
-      { categoria: 'oleos', nome: 'Óleo de Girassol Prensado 500ml', estoque: 20, preco: 24.9, cor: 'claro',   figura: 'garrafa' },
+    const chave = new URLSearchParams(location.search).get('categoria');
+    const categoria = categorias[chave];
 
-      // Cafés
-      { categoria: 'cafes', nome: 'Café Arábica Gourmet 500g',       estoque: 18, preco: 34.9, cor: 'laranja', figura: 'pacote' },
-      { categoria: 'cafes', nome: 'Café Tradicional Moído 500g',     estoque: 25, preco: 22.5, cor: 'verde',   figura: 'pacote' },
-      { categoria: 'cafes', nome: 'Café Orgânico Especial 250g',     estoque: 12, preco: 28.9, cor: 'ouro',    figura: 'pacote' },
-      { categoria: 'cafes', nome: 'Café Espresso em Grãos 1kg',      estoque: 10, preco: 64.9, cor: 'claro',   figura: 'pacote' },
-
-      // Sementes
-      { categoria: 'sementes', nome: 'Semente de Chia Integral 500g',        estoque: 22, preco: 18.9, cor: 'laranja', figura: 'pacote' },
-      { categoria: 'sementes', nome: 'Semente de Abóbora descascada 250g',   estoque: 14, preco: 24.5, cor: 'verde',   figura: 'pacote' },
-      { categoria: 'sementes', nome: 'Semente de Girassol descascada 500g',  estoque: 19, preco: 15.9, cor: 'ouro',    figura: 'pacote' },
-      { categoria: 'sementes', nome: 'Gergelim Integral Mix 300g',           estoque: 30, preco: 13.2, cor: 'claro',   figura: 'pacote' }
-    ];
-
+    const numero = (n) => n.toLocaleString('pt-BR');
     const moeda = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    const plural = (n, s, p) => (n === 1 ? s : p);
 
-    const slug = new URLSearchParams(location.search).get('categoria') || 'oleos';
-    const nome = nomes[slug] || 'Produtos';
-    const lista = produtos.filter((p) => p.categoria === slug);
+    function cartao(p, ilustracao) {
+      const esgotado = p.estoque === 0;
+      return `
+        <li>
+          <a href="detalhe-produto.html" class="cartao-produto">
+            <div class="foto ${p.cor}">
+              <svg class="ilustracao" aria-hidden="true"><use href="#${ilustracao}"/></svg>
+              ${esgotado ? '<span class="status status-zero">Sem estoque</span>' : ''}
+            </div>
+            <h2>${p.nome}</h2>
+            <p class="estoque">Estoque: ${numero(p.estoque)} ${p.un || 'un.'}</p>
+            <p class="preco">${moeda(p.preco)}${p.porUn ? ` <small>/${p.porUn}</small>` : ''}</p>
+          </a>
+        </li>`;
+    }
 
-    document.title = `${nome} · Temperos de Mel`;
-    document.getElementById('titulo').textContent = nome;
-    document.getElementById('resumo').textContent =
-      `Produtos da categoria · ${lista.length} ${plural(lista.length, 'item', 'itens')}`;
-    document.getElementById('vazio').hidden = lista.length > 0;
+    const conteudo = document.getElementById('conteudo');
 
-    document.getElementById('produtos').innerHTML = lista.map((p) => `
-      <li>
-        <a href="detalhe-produto.html" class="cartao-categoria">
-          <div class="foto-categoria ${p.cor}">
-            <svg class="figura" aria-hidden="true"><use href="#${p.figura}"/></svg>
-          </div>
-          <h2>${p.nome}</h2>
-          <p class="estoque">Estoque: ${p.estoque} un.</p>
-          <p class="preco">${moeda(p.preco)}</p>
-        </a>
-      </li>`).join('');
+    if (!categoria) {
+      document.getElementById('titulo').textContent = 'Categoria';
+      document.getElementById('resumo').textContent = 'Categoria não encontrada';
+      conteudo.innerHTML = `
+        <div class="vazio-categoria">
+          <h2>Categoria não encontrada</h2>
+          <p>Volte para o início e escolha uma das categorias disponíveis.</p>
+          <a href="principal.html" class="btn-primario">Voltar ao início</a>
+        </div>`;
+    } else {
+      const total = categoria.produtos.length;
+      document.title = `${categoria.titulo} · Temperos de Mel`;
+      document.getElementById('titulo').textContent = categoria.titulo;
+      document.getElementById('resumo').textContent =
+        'Produtos da categoria · ' + total + (total === 1 ? ' item' : ' itens');
+
+      conteudo.innerHTML = total
+        ? `<ul class="grade-categoria">${categoria.produtos.map((p) => cartao(p, categoria.ilustracao)).join('')}</ul>`
+        : `<div class="vazio-categoria">
+             <h2>Nenhum produto em ${categoria.titulo}</h2>
+             <p>Ainda não há produtos cadastrados nesta categoria.</p>
+             <a href="cadastro-produto.html" class="btn-primario">Cadastrar produto</a>
+           </div>`;
+    }
 
     // Volta para a tela de onde o usuário veio
     document.getElementById('voltar').addEventListener('click', (e) => {

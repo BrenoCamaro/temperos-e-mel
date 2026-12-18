@@ -150,3 +150,7 @@
 .modo-lista h2 { grid-area: nome; margin-top: 0; align-self: end; }
 .modo-lista .lote { grid-area: lote; }
 .modo-lista .preco { grid-area: preco; align-self: start; }
+
+a {
+  color: #000000;
+}
